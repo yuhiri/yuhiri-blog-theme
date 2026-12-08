@@ -41,3 +41,15 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+外链
+
+cover: https://example.com/images/cover.webp
+
+public/images/cover.webp
+
+cover: /images/cover.webp
+
+与当前文章相邻的本地图片
+
+cover: ./cover.webp
