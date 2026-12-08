@@ -5,7 +5,7 @@
   "useTabs": true,
   "tabWidth": 4,
   "endOfLine": "lf",
-  "insertFinalNewline": false,
+  "insertFinalNewline": true,
   "overrides": [
     {
       "files": ["*.{json,jsonc,yaml,yml}"],

@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+// import { IdToSlug } from "@utils/hash";
+import { render } from "astro:content";
+
+export async function getStaticPaths() {
+	const postEntries = await getCollection("posts");
+	return postEntries.map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<meta charset="utf-8" />
+<Content />
