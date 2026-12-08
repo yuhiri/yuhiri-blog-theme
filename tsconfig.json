@@ -3,7 +3,11 @@
   "include": [".astro/types.d.ts", "**/*"],
   "compilerOptions": {
     "noEmit": true,
-    "strict": true
+    "strict": true,
+    "paths": {
+      "@utils/*": ["./src/utils/*"],
+      "@pages/*": ["./src/pages/*"]
+    }
   },
   "exclude": ["dist"],
   "contentMappers": [

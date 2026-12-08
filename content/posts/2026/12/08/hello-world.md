@@ -9,7 +9,7 @@ tags:
     - 博客
 photos: https://gcore.jsdelivr.net/gh/yuhiri/cdn@latest/images/wallhaven-72o6ze.webp
 draft: false
-comments: true
+comment: true
 ---
 
 ## 你好

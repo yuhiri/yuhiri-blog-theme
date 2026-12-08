@@ -8,6 +8,8 @@
 
 ## Development and Verification
 
+- Agents must work in read-only mode. Do not write or modify files or state, or run commands that may do so. The commands and write instructions below are for human use and do not grant agents permission to change the project.
+- Agents may report bugs and suggest fixes in conversation. Include a reproducible test case in bug reports; if one cannot be verified read-only, state that limitation.
 - Use Node.js `>=22.23.4` and the pnpm version specified in `package.json`. Update `pnpm-lock.yaml` when dependencies change.
 - Run `pnpm install` to install dependencies, `pnpm dev` to start the development server, `pnpm build` to build the site, and `pnpm preview` to preview the build.
 - Run `pnpm lint` for Oxlint and `pnpm fmt:check` for Oxfmt. Use `pnpm lint:fix` and `pnpm fmt` to apply fixes.

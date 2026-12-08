@@ -1,14 +1,9 @@
 ---
-import { getCollection } from "astro:content";
-// import { IdToSlug } from "@utils/hash";
 import { render } from "astro:content";
+import { getStaticPaths as getStaticPathsUtil } from "@utils/static-paths";
 
 export async function getStaticPaths() {
-	const postEntries = await getCollection("posts");
-	return postEntries.map((entry) => ({
-		params: { slug: entry.id },
-		props: { entry },
-	}));
+	return await getStaticPathsUtil("posts");
 }
 
 const { entry } = Astro.props;
