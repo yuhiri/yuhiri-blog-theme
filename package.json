@@ -25,7 +25,8 @@
     "upgrade": "pnpm dlx @astrojs/upgrade"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "astro-icon": "^1.2.0"
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.0",

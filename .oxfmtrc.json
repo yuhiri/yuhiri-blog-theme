@@ -13,6 +13,13 @@
         "useTabs": false,
         "tabWidth": 2
       }
+    },
+    {
+      "files": ["*.{ts,tsx,js,jsx,mjs,cjs}"],
+      "options": {
+        "useTabs": false,
+        "tabWidth": 2
+      }
     }
   ]
 }
