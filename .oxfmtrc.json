@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": ["dist/", ".astro/", "node_modules/", "pnpm-lock.yaml"],
+  "useTabs": true,
+  "tabWidth": 4,
+  "endOfLine": "lf",
+  "insertFinalNewline": false,
+  "overrides": [
+    {
+      "files": ["*.{json,jsonc,yaml,yml}"],
+      "options": {
+        "useTabs": false,
+        "tabWidth": 2
+      }
+    }
+  ]
+}
