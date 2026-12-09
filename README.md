@@ -53,3 +53,7 @@ cover: /images/cover.webp
 与当前文章相邻的本地图片
 
 cover: ./cover.webp
+
+```JSON
+"vscode-office.pasterImgPath": "./images/${now}.${ext}",
+```

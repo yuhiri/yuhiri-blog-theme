@@ -10,8 +10,8 @@ const postsCollection = defineCollection({
       author: z.string(),
       authorLink: z.url().optional(),
       date: z.date(),
-      category: z.string(),
-      description: z.string().optional(),
+      category: z.string().nullish(),
+      description: z.string().nullish(),
       keywords: z
         .string()
         .transform((value) =>
@@ -20,9 +20,9 @@ const postsCollection = defineCollection({
             .map((keyword) => keyword.trim())
             .filter(Boolean),
         )
-        .optional(),
-      tags: z.array(z.string()).optional(),
-      cover: z.union([z.url(), z.string().startsWith("/"), image()]).optional(),
+        .nullish(),
+      tags: z.array(z.string()).nullish(),
+      cover: z.union([z.url(), z.string().startsWith("/"), image()]).nullish(),
       draft: z.boolean().optional().default(true),
       comment: z.boolean().optional().default(false),
     }),
