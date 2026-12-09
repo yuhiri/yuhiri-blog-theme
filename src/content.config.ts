@@ -8,6 +8,7 @@ const postsCollection = defineCollection({
     z.object({
       title: z.string(),
       author: z.string(),
+      authorLink: z.url().optional(),
       date: z.date(),
       category: z.string(),
       description: z.string().optional(),
