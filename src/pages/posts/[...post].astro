@@ -12,12 +12,15 @@ const { Content } = await render(entry);
 import { Head, Header, Main, Footer } from "@layouts";
 ---
 
-<html>
+<html lang="zh">
 	<Head />
 	<body>
 		<Header />
 		<Main>
-			<Content />
+			<article>
+				<h1>{entry.data.title}</h1>
+				<Content />
+			</article>
 		</Main>
 		<Footer />
 	</body>
