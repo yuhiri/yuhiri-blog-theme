@@ -8,7 +8,17 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+import { Head, Header, Main, Footer } from "@layouts";
 ---
 
-<meta charset="utf-8" />
-<Content />
+<html>
+	<Head />
+	<body>
+		<Header />
+		<Main>
+			<Content />
+		</Main>
+		<Footer />
+	</body>
+</html>
