@@ -15,7 +15,14 @@
       }
     },
     {
-      "files": ["*.{ts,tsx,js,jsx,mjs,cjs}"],
+      "files": ["*.{ts,tsx,jsx,mjs,cjs}"],
+      "options": {
+        "useTabs": false,
+        "tabWidth": 2
+      }
+    },
+    {
+      "files": ["*.{html,css,js}"],
       "options": {
         "useTabs": false,
         "tabWidth": 2
