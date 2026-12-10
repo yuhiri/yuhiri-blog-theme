@@ -20,8 +20,13 @@ async function hashFilename(filename: string, enabled: boolean): Promise<string>
   });
 }
 
-export async function getStaticPaths(collection: CollectionKey) {
-  const postEntries = await getCollection(collection);
+export async function getStaticPaths(
+  collection: CollectionKey,
+  showDraft: boolean = false,
+): Promise<{ params: { post: string }; props: { entry: any } }[]> {
+  const postEntries = (await getCollection(collection)).filter(
+    (entry) => entry.data.draft !== true || showDraft,
+  );
   return Promise.all(
     postEntries.map(async (entry) => {
       const lastSeparator = entry.id.lastIndexOf("/");
