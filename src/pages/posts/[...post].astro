@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import { Head, Header, Main, Footer } from "@layouts";
 import { getAllPosts } from "@utils/collector";
 
 export async function getStaticPaths() {
@@ -8,8 +9,6 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-
-import { Head, Header, Main, Footer } from "@layouts";
 ---
 
 <html lang="zh">

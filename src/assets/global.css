@@ -8,6 +8,10 @@ body {
   margin: 0;
 }
 
+a {
+  text-decoration: none;
+}
+
 main {
   max-inline-size: 42rem;
   margin-inline: auto;

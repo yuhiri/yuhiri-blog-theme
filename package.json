@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "description": "A simple Astro project",
+  "license": "MIT",
   "author": {
     "name": "Yuhiri",
     "email": "contact@yuhiri.me",
@@ -38,6 +39,10 @@
     "typescript": "7.1.1-rc",
     "vitest": "^5.1.2"
   },
+  "browserslist": [
+    "defaults and fully supports es6-module and fully supports css-nesting",
+    "maintained node versions"
+  ],
   "engines": {
     "node": ">=22.23.4"
   },
