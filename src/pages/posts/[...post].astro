@@ -5,6 +5,7 @@ import { getAllPosts } from "@utils/collector";
 
 import "katex/dist/katex.min.css";
 import "satteri-callouts/theme/vitepress";
+import "@assets/article.css";
 
 export async function getStaticPaths() {
 	return await getAllPosts();

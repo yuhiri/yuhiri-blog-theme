@@ -14,9 +14,34 @@ a {
   text-decoration: none;
 }
 
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: 1.15;
+  margin: 0;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+progress {
+  vertical-align: baseline;
+}
+
 /* global styles */
+/* header */
+
+/* main */
 main {
   max-inline-size: 42rem;
   margin-inline: auto;
   padding-inline: 1rem;
 }
+
+/* footer */

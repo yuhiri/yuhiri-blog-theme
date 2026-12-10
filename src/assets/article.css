@@ -1,0 +1,8 @@
+article {
+  line-height: 1.65;
+}
+
+article img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
