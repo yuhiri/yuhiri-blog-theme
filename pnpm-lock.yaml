@@ -209,6 +209,9 @@ importers:
       katex:
         specifier: 0.19.1
         version: 0.19.1
+      reseter.css:
+        specifier: ^3.0.1
+        version: 3.0.1
       satteri:
         specifier: 0.11.7
         version: 0.11.7
@@ -1834,6 +1837,9 @@ packages:
 
   rehype-expressive-code@0.44.4:
     resolution: {integrity: sha512-TciCyvRGs1bAXsTr7ZtUksNBxj6gqvgD9yqJDOW/c/V3mkYglgwcjnY281nbYblGDUn+IhBT+HwQP6rT/OFwsw==}
+
+  reseter.css@3.0.1:
+    resolution: {integrity: sha512-bGMJfx2WzVjxIhnpsx6Gty/87vTKtaJMFWah82ATOv1z05s3SfChbEyr3KDsKXZP0xNzRa0yukxoJ40gIdAI8g==}
 
   resolve-pkg-maps@1.0.0:
     resolution: {integrity: sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==}
@@ -3571,6 +3577,8 @@ snapshots:
   rehype-expressive-code@0.44.4:
     dependencies:
       expressive-code: 0.44.4
+
+  reseter.css@3.0.1: {}
 
   resolve-pkg-maps@1.0.0: {}
 
