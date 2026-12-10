@@ -1,0 +1,13 @@
+---
+const { articles } = Astro.props;
+
+import type { PostPath } from "@utils/collector";
+---
+
+<ul>
+	{articles.map((p: PostPath) => (
+		<li>
+			<a href={`posts/${p.params.post}/`}>{p.props.entry.data.title}</a>
+		</li>
+	))}
+</ul>

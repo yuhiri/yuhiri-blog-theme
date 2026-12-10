@@ -1,19 +1,18 @@
 import { getCollection } from "astro:content";
 import type { CollectionKey } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 
 // TODO: 目前禁用，等待配置文件接入
 const hashEnable = import.meta.env.HASH === "true";
 
-import type { CollectionEntry } from "astro:content";
-
 /** posts的路由参数和内容条目 */
-type PostPath = {
+export type PostPath = {
   params: { post: string };
   props: { entry: CollectionEntry<"posts"> };
 };
 
 /** pages的路由参数和内容条目 */
-type PagePath = {
+export type PagePath = {
   params: { page: string };
   props: { entry: CollectionEntry<"pages"> };
 };
