@@ -11,6 +11,12 @@ main {
   max-inline-size: 42rem;
   margin-inline: auto;
   padding-inline: 1rem;
+  min-height: 80vh;
+}
+:is(ul, ol):not(article *) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 /* footer */
