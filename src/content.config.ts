@@ -36,7 +36,6 @@ const pagesCollection = defineCollection({
   loader: glob({ pattern: "**/*.md*", base: "./content/pages" }),
   schema: z.object({
     title: z.string(),
-    date: z.date().optional(),
     draft: z.boolean().optional(),
     description: z.string().optional(),
     comment: z.boolean().optional().default(false),
