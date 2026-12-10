@@ -20,6 +20,7 @@
         "useTabs": false,
         "tabWidth": 2
       }
-    }
+    },
+    { "files": ["*.astro"], "options": { "tabWidth": 2 } }
   ]
 }
