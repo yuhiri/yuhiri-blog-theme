@@ -1,6 +1,14 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import icon from "astro-icon";
+import mdx from "@astrojs/mdx";
+
+import { satteri } from "@astrojs/markdown-satteri";
+import { satteriMark } from "@mirrordown/sat-mark";
+import { satteriEmoji } from "satteri-emoji";
+import { satteriKatex } from "satteri-katex";
+import satteriCallouts from "satteri-callouts";
+import expressiveCode from "astro-expressive-code";
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,6 +21,13 @@ export default defineConfig({
   // 可选：控制 URL 末尾是否带斜杠 ('always' | 'never' | 'ignore')
   trailingSlash: "always",
   prefetch: true,
+  markdown: {
+    processor: satteri({
+      features: { math: true },
+      mdastPlugins: [satteriMark(), satteriEmoji({ shortcodes: ["github"] }), satteriKatex()],
+      hastPlugins: [satteriCallouts({ theme: "vitepress" })],
+    }),
+  },
   integrations: [
     icon({
       iconDir: "src/assets/icons",
@@ -32,5 +47,7 @@ export default defineConfig({
         ],
       },
     }),
+    expressiveCode({ themes: ["dracula", "dracula-soft"] }),
+    mdx(),
   ],
 });
