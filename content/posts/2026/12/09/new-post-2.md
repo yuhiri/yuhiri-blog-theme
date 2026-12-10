@@ -1,5 +1,5 @@
 ---
-title: new post 1
+title: new post 2
 author: Yuhiri
 date: 2026-12-09
 authorLink: https://yuhiri.me

@@ -1,6 +1,6 @@
 import { getCollection } from "astro:content";
 import { expect, test, vi } from "vitest";
-import { getStaticPaths } from "@utils/static-paths";
+import { getAllPosts } from "@utils/collector";
 
 vi.mock("astro:content", () => ({
   getCollection: vi.fn(),
@@ -9,7 +9,7 @@ vi.mock("astro:content", () => ({
 test("使用集合名称加载静态路径", async () => {
   vi.mocked(getCollection).mockResolvedValue([]);
 
-  await expect(getStaticPaths("posts")).resolves.toEqual([]);
+  await expect(getAllPosts()).resolves.toEqual([]);
   expect(getCollection).toHaveBeenCalledWith("posts");
 });
 
@@ -20,7 +20,7 @@ test("禁用哈希时保留文件名", async () => {
   ] as Awaited<ReturnType<typeof getCollection>>;
   vi.mocked(getCollection).mockResolvedValue(entries);
 
-  const paths = await getStaticPaths("posts");
+  const paths = await getAllPosts();
 
   expect(paths.map((path) => path.params.post)).toEqual([
     "2026/12/08/hello-world",

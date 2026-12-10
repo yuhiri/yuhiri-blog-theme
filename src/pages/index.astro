@@ -1,5 +1,8 @@
 ---
 import { Head, Header, Main, Footer } from "@layouts";
+
+import { getAllPosts } from "@utils/collector";
+const allPosts = await getAllPosts();
 ---
 
 <html>
@@ -9,7 +12,13 @@ import { Head, Header, Main, Footer } from "@layouts";
 		<Main>
 			<section>
 				<h1>首页</h1>
-				<p>123</p>
+				<ul>
+					{allPosts.map((p) => (
+						<li>
+							<a href={`posts/${p.params.post}/`}>{p.props.entry.data.title}</a>
+						</li>
+					))}
+				</ul>
 			</section>
 		</Main>
 		<Footer />

@@ -1,9 +1,9 @@
 ---
 import { render } from "astro:content";
-import { getStaticPaths as getStaticPathsUtil } from "@utils/static-paths";
+import { getAllPosts } from "@utils/collector";
 
 export async function getStaticPaths() {
-	return await getStaticPathsUtil("posts");
+	return await getAllPosts();
 }
 
 const { entry } = Astro.props;
