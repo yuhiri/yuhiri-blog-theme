@@ -74,6 +74,7 @@ export default defineConfig({
           removeComments: true,
           ignoreCustomComments: [],
           minifyCSS: false,
+          collapseBooleanAttributes: true,
           removeAttributeQuotes: false,
           removeScriptTypeAttributes: true,
           removeStyleLinkTypeAttributes: true,
