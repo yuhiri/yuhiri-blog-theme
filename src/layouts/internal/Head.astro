@@ -3,9 +3,11 @@ interface Props {
 	title: string;
 	description: string;
 	keywords?: string;
+	ogType?: "website" | "article";
+	ogImage?: string;
 }
 
-const { title, description, keywords } = Astro.props;
+const { title, description, keywords, ogType = "website", ogImage } = Astro.props;
 
 const canonicalURL = Astro.site ? URL.parse(Astro.url.pathname, Astro.site.href) : null;
 
@@ -36,4 +38,11 @@ import "@assets/global.css";
 	<meta name="title" content={title} />
 	{keywords && <meta name="keywords" content={keywords} />}
 	<meta name="description" content={description} />
+
+	<meta property="og:type" content={ogType} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+
+	{canonicalURL && <meta property="og:url" content={canonicalURL.href} />}
+	{ogImage && <meta property="og:image" content={ogImage} />}
 </head>

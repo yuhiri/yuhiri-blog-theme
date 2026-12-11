@@ -8,6 +8,7 @@ import { Head, Header, Main, Footer } from "@layouts";
 // function
 import config from "YuhiriConfig";
 import { render } from "astro:content";
+import { getShareImage } from "@utils/share-image";
 import { getAllPosts } from "@utils/collector";
 
 export async function getStaticPaths() {
@@ -17,11 +18,14 @@ export async function getStaticPaths() {
 // entity
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const shareImage = await getShareImage(entry.data.cover, Astro.site);
 
 const headProps = {
 	title: entry.data.title,
 	description: entry.data.description ?? config.description,
 	keywords: entry.data.keywords?.join(", "),
+	ogType: "article",
+	ogImage: shareImage,
 } satisfies ComponentProps<typeof Head>;
 
 // style
