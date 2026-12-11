@@ -9,7 +9,7 @@ import { satteriEmoji } from "satteri-emoji";
 import { satteriKatex } from "satteri-katex";
 import satteriCallouts from "satteri-callouts";
 import expressiveCode from "astro-expressive-code";
-
+import playformCompress from "@playform/compress";
 import browserslistToEsbuild from "browserslist-to-esbuild";
 
 import config from "YuhiriConfig";
@@ -62,5 +62,25 @@ export default defineConfig({
     }),
     expressiveCode({ themes: ["dracula", "dracula-soft"] }),
     mdx(),
+    playformCompress({
+      CSS: false,
+      Image: false,
+      JavaScript: false,
+      JSON: true,
+      SVG: false,
+      HTML: {
+        "html-minifier-terser": {
+          collapseWhitespace: true,
+          removeComments: true,
+          ignoreCustomComments: [],
+          minifyCSS: false,
+          removeAttributeQuotes: false,
+          removeScriptTypeAttributes: true,
+          removeStyleLinkTypeAttributes: true,
+          sortAttributes: true,
+          sortClassName: false,
+        },
+      },
+    }),
   ],
 });
