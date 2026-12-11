@@ -191,6 +191,9 @@ importers:
       '@astrojs/mdx':
         specifier: 8.2.0
         version: 8.2.0(@astrojs/markdown-satteri@0.5.0)(astro@7.5.0(@types/node@26.6.11)(terser@5.51.4)(yaml@2.9.1))
+      '@callmebill/lxgw-wenkai-web':
+        specifier: ^1.530.0
+        version: 1.530.0
       '@expressive-code/plugin-line-numbers':
         specifier: ^0.44.4
         version: 0.44.4
@@ -450,6 +453,9 @@ packages:
     resolution: {integrity: sha512-OIyBFJ35uMu5CH5RWnIR3bKsZwScKZ7vXmhCohZ+qonT1SkxmHCEf4H8YRWThRL2EXdVDjkjhfOsaiA4O24Vvw==}
     cpu: [x64]
     os: [win32]
+
+  '@callmebill/lxgw-wenkai-web@1.530.0':
+    resolution: {integrity: sha512-MSZiOoD7yP2TCGSh3ARpeDjkg8pGnZ5IYH+MNBwhzNmXjLT7wfv6SJpZkn+JO/TWca4TJqViv4jOpb83R0ojaw==}
 
   '@capsizecss/unpack@4.0.1':
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
@@ -2707,6 +2713,8 @@ snapshots:
 
   '@bruits/satteri-win32-x64-msvc@0.11.7':
     optional: true
+
+  '@callmebill/lxgw-wenkai-web@1.530.0': {}
 
   '@capsizecss/unpack@4.0.1':
     dependencies:

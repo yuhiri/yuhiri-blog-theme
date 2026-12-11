@@ -1,4 +1,13 @@
 /* global.css */
+body {
+  font-family: var(--font-wenkai);
+}
+:is(ul, ol):not(article *) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 /* header */
 header {
   position: sticky;
@@ -12,11 +21,6 @@ main {
   margin-inline: auto;
   padding-inline: 1rem;
   min-height: 80vh;
-}
-:is(ul, ol):not(article *) {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 /* footer */

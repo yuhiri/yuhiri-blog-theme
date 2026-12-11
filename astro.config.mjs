@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import icon from "astro-icon";
 import mdx from "@astrojs/mdx";
 
@@ -34,6 +34,26 @@ export default defineConfig({
   // 可选：控制 URL 末尾是否带斜杠 ('always' | 'never' | 'ignore')
   trailingSlash: "always",
   prefetch: true,
+  fonts: [
+    {
+      name: "LXGW WenKai",
+      cssVariable: "--font-wenkai",
+      provider: fontProviders.npm({ remote: false }),
+      options: {
+        package: "@callmebill/lxgw-wenkai-web",
+        file: "lxgwwenkai-regular/result.css",
+      },
+    },
+    {
+      name: "LXGW WenKai",
+      cssVariable: "--font-wenkai",
+      provider: fontProviders.npm({ remote: false }),
+      options: {
+        package: "@callmebill/lxgw-wenkai-web",
+        file: "lxgwwenkai-medium/result.css",
+      },
+    },
+  ],
   markdown: {
     processor: satteri({
       features: { math: true },
