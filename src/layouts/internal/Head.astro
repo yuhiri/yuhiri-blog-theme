@@ -42,7 +42,11 @@ import "@assets/global.css";
 	<meta property="og:type" content={ogType} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
-
 	{canonicalURL && <meta property="og:url" content={canonicalURL.href} />}
 	{ogImage && <meta property="og:image" content={ogImage} />}
+
+	<meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	{ogImage && <meta name="twitter:image" content={ogImage} />}
 </head>
