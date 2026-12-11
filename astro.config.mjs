@@ -10,12 +10,22 @@ import { satteriKatex } from "satteri-katex";
 import satteriCallouts from "satteri-callouts";
 import expressiveCode from "astro-expressive-code";
 
+import browserslistToEsbuild from "browserslist-to-esbuild";
+
 import config from "YuhiriConfig";
+
+const cssTarget = browserslistToEsbuild().filter((target) => !target.startsWith("node"));
 
 // https://astro.build/config
 export default defineConfig({
   site: config.site,
   output: "static",
+  vite: {
+    build: {
+      cssTarget,
+      cssMinify: "lightningcss",
+    },
+  },
   build: {
     // 默认就是 'directory'，会生成 /about/index.html，服务器通常会自动隐藏 index.html
     format: "directory",
@@ -28,7 +38,7 @@ export default defineConfig({
     processor: satteri({
       features: { math: true },
       mdastPlugins: [satteriMark(), satteriEmoji({ shortcodes: ["github"] }), satteriKatex()],
-      hastPlugins: [satteriCallouts({ theme: "vitepress" })],
+      hastPlugins: [satteriCallouts({ theme: "github" })],
     }),
   },
   integrations: [
