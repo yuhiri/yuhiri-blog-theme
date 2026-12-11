@@ -3,10 +3,10 @@ title: new post 3
 author: Yuhiri
 date: 2026-12-10
 authorLink: https://yuhiri.me
-category:
-description:
-keywords:
-tags:
+category: 技术
+description: markdown 语法和预览
+keywords: markdown, md, mdx
+tags: ["markdown", "blog"]
 cover: https://gcore.jsdelivr.net/gh/yuhiri/cdn@latest/images/wallhaven-72o6ze.webp
 draft: false
 comment: true
@@ -205,7 +205,7 @@ www.example.com
 markdown@example.com
 ```
 
-[commonmark]: https://commonmark.org/ "CommonMark 官网"
+[commonmark]: https://commonmark.org/
 
 - [内联链接](https://commonmark.org/ "CommonMark 官网")
 - [页内链接](#表格)
@@ -360,7 +360,7 @@ flowchart LR
 
 ### 自定义标题
 
-==高亮==、H~2~O、2^10^、:smile:、[[Wiki 链接]]
+==高亮==、H~2~O、2^10^、😄、[[Wiki 链接]]
 
 ## 渲染 ANSI 转义序列
 
@@ -395,7 +395,7 @@ flowchart LR
 
 ## Code editor frames 编辑器代码框
 
-```js title="my-test-file.js"
+```js
 console.log("Title attribute example");
 ```
 
@@ -410,7 +410,7 @@ console.log("Title attribute example");
 echo "This terminal frame has no title"
 ```
 
-```powershell title="PowerShell terminal example"
+```powershell
 Write-Output "This one has a title!"
 ```
 
@@ -424,11 +424,11 @@ The supported values for this attribute are code, terminal, none and auto. The d
 
 此属性支持的值为 code、terminal、none 和 auto。默认值为 auto。
 
-```sh frame="none"
+```sh
 echo "Look ma, no frame!"
 ```
 
-```ps frame="code" title="PowerShell Profile.ps1"
+```ps
 # Without overriding, this would be a terminal frame
 function Watch-Tail { Get-Content -Tail 20 -Wait $args }
 New-Alias tail Watch-Tail
@@ -436,7 +436,7 @@ New-Alias tail Watch-Tail
 
 ---
 
-```js {1, 4, 7-8}
+```js
 // Line 1 - targeted by line number
 // Line 2
 // Line 3
@@ -447,17 +447,17 @@ New-Alias tail Watch-Tail
 // Line 8 - targeted by range "7-8"
 ```
 
-```js title="line-markers.js" del={2} ins={3-4} {6}
+```js
 function demo() {
-  console.log('this line is marked as deleted')
-  // This line and the next one are marked as inserted
-  console.log('this is the second inserted line')
+	console.log("this line is marked as deleted");
+	// This line and the next one are marked as inserted
+	console.log("this is the second inserted line");
 
-  return 'this line uses the neutral default marker type'
+	return "this line uses the neutral default marker type";
 }
 ```
 
-```jsx {"1":5} del={"2":7-8} ins={"3":10-12}
+```jsx
 // labeled-line-markers.jsx
 <button
 	role="button"
@@ -472,7 +472,7 @@ function demo() {
 ```
 
 <!-- prettier-ignore -->
-```jsx {"1. Provide the value prop here:":5-6} del={"2. Remove the disabled and active states:":8-10} ins={"3. Add this to render the children inside the button:":12-15}
+```jsx
 // labeled-line-markers.jsx
 <button
 	role="button"
@@ -484,7 +484,7 @@ function demo() {
 	disabled={disabled}
 	active={active}
 >
-	
+
 	{children && !active && (typeof children === "string" ? <span>{children}</span> : children)}
 </button>
 ```
@@ -504,7 +504,7 @@ this is a regular line
  no whitespace will be removed either
 ```
 
-```diff lang="js"
+```diff
   function thisIsJavaScript() {
     // This entire block gets highlighted as JavaScript,
     // and we can still add diff markers to it!
@@ -513,21 +513,21 @@ this is a regular line
   }
 ```
 
-```js "given text"
+```js
 function demo() {
 	// Mark any given text inside lines
 	return "Multiple matches of the given text are supported";
 }
 ```
 
-```js wrap
+```js
 // Example with wrap
 function getLongString() {
 	return "This is a very long string that will most probably not fit into the available space unless the container is extremely wide";
 }
 ```
 
-```js wrap=false
+```js
 // Example with wrap=false
 function getLongString() {
 	return "This is a very long string that will most probably not fit into the available space unless the container is extremely wide";

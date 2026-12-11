@@ -1,4 +1,14 @@
 ---
+interface Props {
+	title: string;
+	description: string;
+	keywords?: string;
+}
+
+const { title, description, keywords } = Astro.props;
+
+const canonicalURL = Astro.site ? URL.parse(Astro.url.pathname, Astro.site.href) : null;
+
 import "reseter.css";
 import "@assets/global.css";
 ---
@@ -19,6 +29,11 @@ import "@assets/global.css";
 	<link rel="icon" href="/favicon.ico" />
 	<meta name="viewport" content="width=device-width" />
 	<meta name="generator" content={Astro.generator} />
+	{canonicalURL && <link rel="canonical" href={canonicalURL} />}
+
 	<meta name="referrer" content="no-referrer" />
-	<title>Astro</title>
+	<title>{title}</title>
+	<meta name="title" content={title} />
+	{keywords && <meta name="keywords" content={keywords} />}
+	<meta name="description" content={description} />
 </head>

@@ -10,8 +10,11 @@ import { satteriKatex } from "satteri-katex";
 import satteriCallouts from "satteri-callouts";
 import expressiveCode from "astro-expressive-code";
 
+import config from "YuhiriConfig";
+
 // https://astro.build/config
 export default defineConfig({
+  site: config.site,
   output: "static",
   build: {
     // 默认就是 'directory'，会生成 /about/index.html，服务器通常会自动隐藏 index.html

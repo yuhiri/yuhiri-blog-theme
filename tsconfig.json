@@ -5,6 +5,8 @@
     "noEmit": true,
     "strict": true,
     "paths": {
+      "YuhiriConfig": ["./yuhiri.config.ts"],
+      "@types/*": ["./src/types/*"],
       "@utils/*": ["./src/utils/*"],
       "@assets/*": ["./src/assets/*"],
       "@layouts": ["./src/layouts/index.ts"],
