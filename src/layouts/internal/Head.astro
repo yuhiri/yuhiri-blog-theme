@@ -7,6 +7,8 @@ interface Props {
 	ogImage?: string;
 }
 
+import { ClientRouter } from "astro:transitions";
+
 const { title, description, keywords, ogType = "website", ogImage } = Astro.props;
 
 const canonicalURL = Astro.site ? URL.parse(Astro.url.pathname, Astro.site.href) : null;
@@ -39,4 +41,6 @@ import "@assets/css/global.css";
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
 	{ogImage && <meta name="twitter:image" content={ogImage} />}
+
+	<ClientRouter />
 </head>
