@@ -2,12 +2,26 @@
 :root {
   --card-radius: 0.5rem;
   --lxgw-wenkai-font: "LXGW WenKai";
+  --lxgw-wenkai-medium-font: "LXGW WenKai Medium";
   --font: var(--lxgw-wenkai-font), monospace, sans-serif;
+  --bold-font: var(--lxgw-wenkai-medium-font), monospace, sans-serif;
 }
 
 body {
   font-family: var(--font);
 }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b {
+  font-family: var(--bold-font);
+}
+
 :is(ul, ol):not(article *) {
   list-style: none;
   margin: 0;
