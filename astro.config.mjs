@@ -73,13 +73,11 @@ export default defineConfig({
       Image: false,
       JavaScript: false,
       JSON: true,
-      SVG: false,
       HTML: {
         "html-minifier-terser": {
           collapseWhitespace: true,
           removeComments: true,
           ignoreCustomComments: [],
-          minifyCSS: false,
           collapseBooleanAttributes: true,
           removeAttributeQuotes: false,
           removeScriptTypeAttributes: true,
