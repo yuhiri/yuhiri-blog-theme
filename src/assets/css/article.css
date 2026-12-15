@@ -6,3 +6,8 @@ article img {
   max-inline-size: 100%;
   block-size: auto;
 }
+
+code,
+.expressive-code .code > span {
+  font-family: var(--code-font);
+}
