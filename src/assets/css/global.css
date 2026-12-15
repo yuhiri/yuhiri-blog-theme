@@ -1,4 +1,8 @@
 /* global.css */
+:root {
+  --card-radius: 0.5rem;
+}
+
 body {
   font-family: var(--font-wenkai);
 }
@@ -44,6 +48,28 @@ footer {
   justify-content: center;
 }
 
+.gap-1\/2 {
+  gap: 0.5rem;
+}
+.gap-1 {
+  gap: 1rem;
+}
 .gap-10 {
   gap: 10rem;
+}
+
+.m-0 {
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+}
+
+.block {
+  display: block;
+}
+
+.items-start {
+  align-items: start;
 }

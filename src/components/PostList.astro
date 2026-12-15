@@ -6,7 +6,7 @@ import PostCard from "./PostCard.astro";
 const { articles } = Astro.props;
 ---
 
-<ul>
+<ul class="grid gap-1">
 	{articles.map((p: PostPath) => {
 		const { cover, title, description, tags } = p.props.entry.data;
 		return (
@@ -22,3 +22,12 @@ const { articles } = Astro.props;
 		);
 	})}
 </ul>
+
+<style>
+	ul > li {
+	}
+
+	ul :global(.post-card) {
+		background: #a3d2cb; /* debug color */
+	}
+</style>
