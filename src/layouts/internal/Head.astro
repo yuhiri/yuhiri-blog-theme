@@ -8,13 +8,14 @@ interface Props {
 }
 
 import { ClientRouter } from "astro:transitions";
-import { Font } from "astro:assets";
 
 const { title, description, keywords, ogType = "website", ogImage } = Astro.props;
 
 const canonicalURL = Astro.site ? URL.parse(Astro.url.pathname, Astro.site.href) : null;
 
 import "reseter.css";
+import "@callmebill/lxgw-wenkai-web/lxgwwenkai-regular/result.css";
+import "@callmebill/lxgw-wenkai-web/lxgwwenkai-medium/result.css";
 import "@assets/css/global.css";
 ---
 
@@ -43,6 +44,5 @@ import "@assets/css/global.css";
 	<meta name="twitter:description" content={description} />
 	{ogImage && <meta name="twitter:image" content={ogImage} />}
 
-	<Font cssVariable="--font-wenkai" />
 	<ClientRouter />
 </head>

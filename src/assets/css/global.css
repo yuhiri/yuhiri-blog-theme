@@ -1,10 +1,12 @@
 /* global.css */
 :root {
   --card-radius: 0.5rem;
+  --lxgw-wenkai-font: "LXGW WenKai";
+  --font: var(--lxgw-wenkai-font), monospace, sans-serif;
 }
 
 body {
-  font-family: var(--font-wenkai);
+  font-family: var(--font);
 }
 :is(ul, ol):not(article *) {
   list-style: none;
@@ -28,7 +30,7 @@ main {
 }
 .default-img {
   background: #eee
-    url(https://gcore.jsdelivr.net/gh/yuhiri/cdn@2.1/img/loader/orange.progress-bar-stripe-loader.svg)
+    url(https://gcore.jsdelivr.net/gh/yuhiri/cdn@latest/img/loader/orange.progress-bar-stripe-loader.svg)
     center / cover no-repeat;
 }
 

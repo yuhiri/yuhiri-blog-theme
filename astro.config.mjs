@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 import mdx from "@astrojs/mdx";
 
@@ -20,12 +20,6 @@ const cssTarget = browserslistToEsbuild().filter((target) => !target.startsWith(
 export default defineConfig({
   site: config.site,
   output: "static",
-  vite: {
-    build: {
-      cssTarget,
-      cssMinify: "lightningcss",
-    },
-  },
   build: {
     // 默认就是 'directory'，会生成 /about/index.html，服务器通常会自动隐藏 index.html
     format: "directory",
@@ -46,26 +40,6 @@ export default defineConfig({
   // 可选：控制 URL 末尾是否带斜杠 ('always' | 'never' | 'ignore')
   trailingSlash: "always",
   prefetch: true,
-  fonts: [
-    {
-      name: "LXGW WenKai",
-      cssVariable: "--font-wenkai",
-      provider: fontProviders.npm({ remote: false }),
-      options: {
-        package: "@callmebill/lxgw-wenkai-web",
-        file: "lxgwwenkai-regular/result.css",
-      },
-    },
-    {
-      name: "LXGW WenKai",
-      cssVariable: "--font-wenkai",
-      provider: fontProviders.npm({ remote: false }),
-      options: {
-        package: "@callmebill/lxgw-wenkai-web",
-        file: "lxgwwenkai-medium/result.css",
-      },
-    },
-  ],
   markdown: {
     processor: satteri({
       features: { math: true },
@@ -116,4 +90,10 @@ export default defineConfig({
       },
     }),
   ],
+  vite: {
+    build: {
+      cssTarget,
+      cssMinify: "lightningcss",
+    },
+  },
 });
