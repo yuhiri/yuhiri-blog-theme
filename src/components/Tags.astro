@@ -30,7 +30,7 @@ const hiddenTags = allTags.slice(splitAt);
 	</ul>
 )}
 
-<style>
+<style is:global>
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
@@ -47,12 +47,12 @@ const hiddenTags = allTags.slice(splitAt);
 		font-size: 0.875rem;
 	}
 
-	.more {
+	.tags .more {
 		position: relative;
 		cursor: default;
 	}
 
-	.extra-tags {
+	.tags .extra-tags {
 		display: none;
 		position: absolute;
 		inset-block-start: 100%;
@@ -68,8 +68,8 @@ const hiddenTags = allTags.slice(splitAt);
 		border-radius: 0.5rem;
 	}
 
-	.more:hover > .extra-tags,
-	.more:focus-within > .extra-tags {
+	.tags .more:hover > .extra-tags,
+	.tags .more:focus-within > .extra-tags {
 		display: block;
 	}
 </style>

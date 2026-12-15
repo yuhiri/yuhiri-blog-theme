@@ -24,7 +24,8 @@
 
 ## CSS Conventions
 
-- Use atomic utility classes in `src/assets/css/global.css` primarily for layout shared across pages, including alignment and spacing. Keep component-specific appearance and layout in the component's scoped `<style>`.
-- Outside shared utility classes, reserve class names for styling hooks exposed to the parent component. Use `id` for globally addressable markers, with each ID unique in the rendered document.
+- Use atomic utility classes in `src/assets/css/global.css` primarily for layout shared across pages, including alignment and spacing.
+- Keep component-specific appearance and layout in the component's `.astro` file and use `<style is:global>` by default. Anchor selectors to a component-specific root class, such as `.post-card h2`, so they match only within that component.
+- Outside shared utility classes, use component-specific class names as styling hooks for the parent component and as roots for the component's own selectors. Use `id` for globally addressable markers, with each ID unique in the rendered document.
 - When spacing differs by side, prefer `margin` and `padding` shorthands. Two values apply to top/bottom and right/left, as in `padding: 1rem 0`. Four values follow top, right, bottom, left order. Use units for nonzero lengths.
 - When all four sides use the same spacing, use an `m-*` or `p-*` atomic utility from `global.css`, such as `m-2` or `p-3`.

@@ -18,8 +18,8 @@ const { url, title, description, tags, cover } = Astro.props;
 	</div>
 </section>
 
-<style>
-	section {
+<style is:global>
+	.post-card {
 		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 		padding: 1rem 0;
 		border-radius: var(--card-radius);

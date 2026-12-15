@@ -23,11 +23,8 @@ const { articles } = Astro.props;
 	})}
 </ul>
 
-<style>
-	ul > li {
-	}
-
-	ul :global(.post-card) {
+<style is:global>
+	ul .post-card {
 		background: #a3d2cb; /* debug color */
 	}
 </style>
