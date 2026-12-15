@@ -3,8 +3,11 @@
   --card-radius: 0.5rem;
   --lxgw-wenkai-font: "LXGW WenKai";
   --lxgw-wenkai-medium-font: "LXGW WenKai Medium";
-  --font: var(--lxgw-wenkai-font), monospace, sans-serif;
-  --bold-font: var(--lxgw-wenkai-medium-font), monospace, sans-serif;
+  --system-font:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font: var(--lxgw-wenkai-font), monospace, sans-serif, var(--system-font);
+  --bold-font: var(--lxgw-wenkai-medium-font), monospace, var(--system-font);
 }
 
 body {
