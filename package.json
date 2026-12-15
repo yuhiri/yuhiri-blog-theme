@@ -37,7 +37,7 @@
     "@expressive-code/plugin-line-numbers": "^0.44.4",
     "@mirrordown/sat-mark": "0.3.0",
     "@playform/compress": "^0.2.6",
-    "astro": "7.5.0",
+    "astro": "7.5.1",
     "astro-expressive-code": "^0.44.4",
     "astro-icon": "^1.2.0",
     "katex": "0.19.1",
@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "0.2.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "browserslist": "^4.29.6",
     "browserslist-to-esbuild": "^2.1.1",
     "oxfmt": "^0.82.0",
