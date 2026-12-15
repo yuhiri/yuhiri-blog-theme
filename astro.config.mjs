@@ -31,6 +31,18 @@ export default defineConfig({
     format: "directory",
     assets: "assets",
   },
+  image: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.jsdelivr.net",
+      },
+      {
+        protocol: "https",
+        hostname: "raw.githubusercontent.com",
+      },
+    ],
+  },
   // 可选：控制 URL 末尾是否带斜杠 ('always' | 'never' | 'ignore')
   trailingSlash: "always",
   prefetch: true,

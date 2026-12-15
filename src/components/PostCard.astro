@@ -1,0 +1,17 @@
+---
+import Tags from "./Tags.astro";
+import Cover from "./Cover.astro";
+
+const { url, title, description, tags, cover } = Astro.props;
+---
+
+<section>
+	<a href={url}>
+		<Cover cover={cover} />
+		<h2>{title}</h2>
+	</a>
+	<div>{description}</div>
+	<div>
+		<Tags tags={tags} limit={4} />
+	</div>
+</section>

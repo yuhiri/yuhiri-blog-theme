@@ -1,13 +1,24 @@
 ---
-const { articles } = Astro.props;
-
 import type { PostPath } from "@utils/collector";
+
+import PostCard from "./PostCard.astro";
+
+const { articles } = Astro.props;
 ---
 
 <ul>
-	{articles.map((p: PostPath) => (
-		<li>
-			<a href={`posts/${p.params.post}/`}>{p.props.entry.data.title}</a>
-		</li>
-	))}
+	{articles.map((p: PostPath) => {
+		const { cover, title, description, tags } = p.props.entry.data;
+		return (
+			<li>
+				<PostCard
+					url={`posts/${p.params.post}/`}
+					cover={cover}
+					title={title}
+					description={description}
+					tags={tags}
+				/>
+			</li>
+		);
+	})}
 </ul>

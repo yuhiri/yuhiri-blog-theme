@@ -8,6 +8,10 @@ description: 这是一篇博客样板文章。
 keywords: Git Commit Message 规范, 提交信息, 版本控制
 tags:
     - 博客
+    - "123"
+    - "1233"
+    - blog
+    - post
 cover: https://gcore.jsdelivr.net/gh/yuhiri/cdn@latest/images/wallhaven-72o6ze.webp
 draft: false
 comment: true

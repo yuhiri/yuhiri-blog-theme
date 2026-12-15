@@ -1,0 +1,75 @@
+---
+interface Props {
+	tags?: readonly string[] | null;
+	limit?: number;
+}
+
+const { tags, limit } = Astro.props;
+const allTags = tags ?? [];
+const slots = Math.max(0, Math.trunc(limit ?? allTags.length));
+const splitAt = allTags.length > slots ? Math.max(0, slots - 1) : allTags.length;
+const visibleTags = allTags.slice(0, splitAt);
+const hiddenTags = allTags.slice(splitAt);
+---
+
+{slots > 0 && allTags.length > 0 && (
+	<ul class="tags" aria-label="文章标签">
+		{visibleTags.map((tag) => (
+			<li>{tag}</li>
+		))}
+		{hiddenTags.length > 0 && (
+			<li class="more" tabindex="0">
+				…
+				<ul class="extra-tags" aria-label="其余标签">
+					{hiddenTags.map((tag) => (
+						<li>{tag}</li>
+					))}
+				</ul>
+			</li>
+		)}
+	</ul>
+)}
+
+<style>
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.tags li {
+		padding: 0.125rem 0.5rem;
+		border: 1px solid;
+		border-radius: 999px;
+		font-size: 0.875rem;
+	}
+
+	.more {
+		position: relative;
+		cursor: default;
+	}
+
+	.extra-tags {
+		display: none;
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline-start: 0;
+		z-index: 1;
+		inline-size: max-content;
+		margin: 0;
+		padding: 0.375rem 0.5rem;
+		list-style: none;
+		background: Canvas;
+		color: CanvasText;
+		border: 1px solid;
+		border-radius: 0.5rem;
+	}
+
+	.more:hover > .extra-tags,
+	.more:focus-within > .extra-tags {
+		display: block;
+	}
+</style>

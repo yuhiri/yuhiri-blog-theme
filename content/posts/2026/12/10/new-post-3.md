@@ -6,7 +6,7 @@ authorLink: https://yuhiri.me
 category: 技术
 description: markdown 语法和预览
 keywords: markdown, md, mdx
-tags: ["markdown", "blog"]
+tags: ["markdown", "blog", "1"]
 cover: https://gcore.jsdelivr.net/gh/yuhiri/cdn@latest/images/wallhaven-72o6ze.webp
 draft: false
 comment: true
