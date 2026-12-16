@@ -50,6 +50,8 @@
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "0.2.1",
+    "@iconify-json/line-md": "^1.2.16",
+    "@iconify-json/mdi": "^1.2.3",
     "@playwright/test": "^1.66.0",
     "browserslist": "^4.29.6",
     "browserslist-to-esbuild": "^2.1.1",
