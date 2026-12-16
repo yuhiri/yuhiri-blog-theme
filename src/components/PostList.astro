@@ -8,13 +8,15 @@ const { articles } = Astro.props;
 
 <ul class="grid gap-1">
 	{articles.map((p: PostPath) => {
-		const { cover, title, description, tags } = p.props.entry.data;
+		const { cover, title, date, category, description, tags } = p.props.entry.data;
 		return (
 			<li>
 				<PostCard
 					url={`posts/${p.params.post}/`}
 					cover={cover}
 					title={title}
+					date={date}
+					category={category}
 					description={description}
 					tags={tags}
 				/>
@@ -22,9 +24,3 @@ const { articles } = Astro.props;
 		);
 	})}
 </ul>
-
-<style is:global>
-	ul .post-card {
-		background: #a3d2cb; /* debug color */
-	}
-</style>

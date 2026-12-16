@@ -13,7 +13,7 @@ const hiddenTags = allTags.slice(splitAt);
 ---
 
 {slots > 0 && allTags.length > 0 && (
-	<ul class="tags" aria-label="文章标签">
+	<ul class="tags flex-row flex-wrap" aria-label="文章标签">
 		{visibleTags.map((tag) => (
 			<li>{tag}</li>
 		))}
@@ -32,8 +32,6 @@ const hiddenTags = allTags.slice(splitAt);
 
 <style is:global>
 	.tags {
-		display: flex;
-		flex-wrap: wrap;
 		gap: 0.375rem;
 		margin: 0;
 		padding: 0;
