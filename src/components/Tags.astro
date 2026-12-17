@@ -20,7 +20,7 @@ const hiddenTags = allTags.slice(splitAt);
 		{hiddenTags.length > 0 && (
 			<li class="more" tabindex="0">
 				…
-				<ul class="extra-tags" aria-label="其余标签">
+				<ul class="extra-tags grid gap-1/4" aria-label="其余标签">
 					{hiddenTags.map((tag) => (
 						<li>{tag}</li>
 					))}
@@ -51,7 +51,6 @@ const hiddenTags = allTags.slice(splitAt);
 	}
 
 	.tags .extra-tags {
-		display: none;
 		position: absolute;
 		inset-block-start: 100%;
 		inset-inline-start: 0;
@@ -66,8 +65,7 @@ const hiddenTags = allTags.slice(splitAt);
 		border-radius: 0.5rem;
 	}
 
-	.tags .more:hover > .extra-tags,
-	.tags .more:focus-within > .extra-tags {
-		display: block;
+	.tags .more:not(:hover, :focus-within) > .extra-tags {
+		display: none;
 	}
 </style>
