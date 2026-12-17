@@ -18,9 +18,9 @@ const hiddenTags = allTags.slice(splitAt);
 			<li>{tag}</li>
 		))}
 		{hiddenTags.length > 0 && (
-			<li class="more" tabindex="0">
+			<li class="more relative" tabindex="0">
 				…
-				<ul class="extra-tags grid gap-1/4" aria-label="其余标签">
+				<ul class="extra-tags absolute grid gap-1/4" aria-label="其余标签">
 					{hiddenTags.map((tag) => (
 						<li>{tag}</li>
 					))}
@@ -46,12 +46,10 @@ const hiddenTags = allTags.slice(splitAt);
 	}
 
 	.tags .more {
-		position: relative;
 		cursor: default;
 	}
 
 	.tags .extra-tags {
-		position: absolute;
 		inset-block-start: 100%;
 		inset-inline-start: 0;
 		z-index: 1;

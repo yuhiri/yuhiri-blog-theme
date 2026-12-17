@@ -7,6 +7,8 @@ const { cover } = Astro.props;
 <span class="default-img cover block">
 	<Picture
 		src={cover}
+		pictureAttributes={{ class: "h-full" }}
+		class="block w-full h-full"
 		formats={["avif", "webp"]}
 		alt="cover"
 		inferSize={true}
@@ -21,9 +23,6 @@ const { cover } = Astro.props;
 	}
 
 	.cover img {
-		display: block;
-		width: 100%;
-		height: 100%;
 		object-fit: cover;
 		opacity: 0;
 	}
