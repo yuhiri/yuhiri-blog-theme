@@ -32,18 +32,18 @@ const postsCollection = defineCollection({
 //   loader: glob({ pattern: "**/*.md", base: "./content/specs" }),
 // });
 
-// const pagesCollection = defineCollection({
-//   loader: glob({ pattern: "**/*.md*", base: "./content/pages" }),
-//   schema: z.object({
-//     title: z.string(),
-//     draft: z.boolean().optional(),
-//     description: z.string().optional(),
-//     comment: z.boolean().optional().default(false),
-//   }),
-// });
+const pagesCollection = defineCollection({
+  loader: glob({ pattern: "**/*.md*", base: "./content/pages" }),
+  schema: z.object({
+    title: z.string(),
+    draft: z.boolean().optional(),
+    description: z.string().optional(),
+    comment: z.boolean().optional().default(false),
+  }),
+});
 
 export const collections = {
   posts: postsCollection,
   // specs: specsCollection,
-  // pages: pagesCollection,
+  pages: pagesCollection,
 } as unknown;
