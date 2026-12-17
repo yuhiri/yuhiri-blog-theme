@@ -129,7 +129,8 @@ const dateLabel = date.toISOString().slice(0, 10);
 		position: relative;
 		min-height: 8rem;
 		overflow: hidden;
-		border-radius: 0 var(--card-radius) var(--card-radius) 0;
+		border-top-right-radius: inherit;
+		border-bottom-right-radius: inherit;
 		clip-path: polygon(0 0, 100% 0, 100% 100%, 10% 100%);
 	}
 
@@ -148,14 +149,25 @@ const dateLabel = date.toISOString().slice(0, 10);
 	}
 
 	.post-card .post-cover-overlay {
+		--cover-clip: inset(0 100% 0 0);
 		position: absolute;
 		inset: 0;
 		place-items: center;
-		background: rgb(0 0 0 / 24%);
 		color: #fff;
 		pointer-events: none;
-		opacity: 0;
-		transition: opacity 180ms ease;
+	}
+
+	.post-card .post-cover-overlay::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: rgb(0 0 0 / 50%);
+	}
+
+	.post-card .post-cover-overlay::before,
+	.post-card .post-cover-overlay [data-icon] {
+		clip-path: var(--cover-clip);
+		transition: clip-path 300ms ease;
 	}
 
 	.post-card .post-cover-overlay [data-icon] {
@@ -163,6 +175,6 @@ const dateLabel = date.toISOString().slice(0, 10);
 	}
 
 	.post-card .post-cover:is(:hover, :focus-visible) > .post-cover-overlay {
-		opacity: 1;
+		--cover-clip: inset(0 0% 0 0);
 	}
 </style>
