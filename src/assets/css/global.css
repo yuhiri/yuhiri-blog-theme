@@ -1,5 +1,6 @@
 /* global.css */
 :root {
+  --theme-color: #0f666f;
   --card-radius: 0.5rem;
   --lxgw-wenkai-font: "LXGW WenKai";
   --lxgw-wenkai-medium-font: "LXGW WenKai Medium";

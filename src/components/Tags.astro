@@ -1,10 +1,13 @@
 ---
+import Tooltip from "./Tooltip.astro";
+
 interface Props {
 	tags?: readonly string[] | null;
 	limit?: number;
+	class?: string;
 }
 
-const { tags, limit } = Astro.props;
+const { tags, limit, class: className } = Astro.props;
 const allTags = tags ?? [];
 const slots = Math.max(0, Math.trunc(limit ?? allTags.length));
 const splitAt = allTags.length > slots ? Math.max(0, slots - 1) : allTags.length;
@@ -13,18 +16,22 @@ const hiddenTags = allTags.slice(splitAt);
 ---
 
 {slots > 0 && allTags.length > 0 && (
-	<ul class="tags flex-row flex-wrap" aria-label="文章标签">
+	<ul class:list={["tags flex-row flex-wrap m-0", className]} aria-label="文章标签">
 		{visibleTags.map((tag) => (
-			<li>{tag}</li>
+			<li class="tags-item flex-row items-center">
+				<span class="tags-label">{tag}</span>
+			</li>
 		))}
 		{hiddenTags.length > 0 && (
-			<li class="more relative" tabindex="0">
-				…
-				<ul class="extra-tags absolute grid gap-1/4" aria-label="其余标签">
-					{hiddenTags.map((tag) => (
-						<li>{tag}</li>
-					))}
-				</ul>
+			<li class="tags-item tags-more flex-row items-center">
+				<Tooltip
+					class="tags-label"
+					popupClass="tags-popup"
+					label="其余标签"
+					text={hiddenTags.join(", ")}
+				>
+					…
+				</Tooltip>
 			</li>
 		)}
 	</ul>
@@ -33,37 +40,11 @@ const hiddenTags = allTags.slice(splitAt);
 <style is:global>
 	.tags {
 		gap: 0.375rem;
-		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.tags li {
-		padding: 0.125rem 0.5rem;
-		border: 1px solid;
-		border-radius: 999px;
-		font-size: 0.875rem;
-	}
-
-	.tags .more {
-		cursor: default;
-	}
-
-	.tags .extra-tags {
-		inset-block-start: 100%;
-		inset-inline-start: 0;
-		z-index: 1;
-		inline-size: max-content;
-		margin: 0;
-		padding: 0.375rem 0.5rem;
-		list-style: none;
-		background: Canvas;
-		color: CanvasText;
-		border: 1px solid;
-		border-radius: 0.5rem;
-	}
-
-	.tags .more:not(:hover, :focus-within) > .extra-tags {
-		display: none;
+	.tags .tags-more {
+		--tooltip-delay: var(--tags-popup-delay);
 	}
 </style>
