@@ -8,6 +8,7 @@ interface Props {
 }
 
 import { ClientRouter } from "astro:transitions";
+import { favicons } from "../../integrations/favicon";
 
 const { title, description, keywords, ogType = "website", ogImage } = Astro.props;
 
@@ -21,8 +22,11 @@ import "@assets/css/global.css";
 
 <head lang="zh">
 	<meta charset="utf-8" />
-	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<link rel="icon" href="/favicon.ico" />
+	{favicons.map(({ href, sizes }) => (
+		<link rel="icon" type="image/webp" href={href} sizes={sizes} />
+	))}
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
 	<meta name="viewport" content="width=device-width" />
 	<meta name="generator" content={Astro.generator} />
 	{canonicalURL && <link rel="canonical" href={canonicalURL} />}
