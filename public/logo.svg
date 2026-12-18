@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="159 18 900 360" width="100" height="40" fill="currentColor">
+  <title>Yuhiri</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      svg:not(:target) mask path {
+        stroke-dasharray: 1 2;
+        animation: logo-write var(--timing) linear backwards;
+      }
+
+      svg:not(:target) :is(.logo-dot, .logo-star) {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: logo-finish 100ms 1370ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+      }
+
+      svg:not(:target) .logo-star {
+        animation-duration: 220ms;
+        animation-delay: 1420ms;
+      }
+    }
+
+    @keyframes logo-write {
+      from {
+        stroke-dashoffset: 1.15;
+      }
+    }
+
+    @keyframes logo-finish {
+      from {
+        transform: rotate(-35deg) scale(0);
+      }
+    }
+  </style>
+  <defs fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+    <mask id="yuhiri-0">
+      <path pathLength="1" stroke-width="56" style="--timing: 250ms 0ms"
+        d="M197 138C213 94 306 44 303 88C300 120 221 240 281 235C333 232 388 149 427 83" />
+    </mask>
+    <mask id="yuhiri-1">
+      <path pathLength="1" stroke-width="56" style="--timing: 260ms 230ms"
+        d="M449 60C407 117 388 259 343 297C278 359 199 355 243 304" />
+    </mask>
+    <mask id="yuhiri-2">
+      <path pathLength="1" stroke-width="29" style="--timing: 110ms 455ms"
+        d="M232 320C277 260 349 274 395 288C430 298 455 298 478 278" />
+    </mask>
+    <mask id="yuhiri-3">
+      <path pathLength="1" stroke-width="49" style="--timing: 145ms 535ms"
+        d="M387 236C422 212 475 157 467 189C460 218 415 288 483 255C506 243 527 198 537 179" />
+    </mask>
+    <mask id="yuhiri-4">
+      <path pathLength="1" stroke-width="49" style="--timing: 110ms 665ms"
+        d="M548 171C532 207 497 299 560 248L599 203" />
+    </mask>
+    <mask id="yuhiri-5">
+      <path pathLength="1" stroke-width="52" style="--timing: 195ms 760ms"
+        d="M578 229C627 184 706 104 706 64C691 18 644 92 622 144C606 184 594 246 586 276" />
+    </mask>
+    <mask id="yuhiri-6">
+      <path pathLength="1" stroke-width="52" style="--timing: 145ms 940ms"
+        d="M591 274C614 232 684 139 691 194C689 222 640 313 725 241L766 175" />
+    </mask>
+    <mask id="yuhiri-7">
+      <path pathLength="1" stroke-width="52" style="--timing: 100ms 1070ms"
+        d="M778 163C758 213 730 304 804 236L846 174" />
+    </mask>
+    <mask id="yuhiri-8">
+      <path pathLength="1" stroke-width="46" style="--timing: 135ms 1160ms"
+        d="M825 209C841 181 874 137 849 154C815 184 902 172 882 203C864 245 841 304 923 225L958 165" />
+    </mask>
+    <mask id="yuhiri-9">
+      <path pathLength="1" stroke-width="52" style="--timing: 105ms 1285ms"
+        d="M973 157C958 194 926 291 989 244C1009 226 1020 206 1026 198" />
+    </mask>
+  </defs>
+  <path mask="url(#yuhiri-0)"
+    d="M193 134C195 105 247 59 293 59C317 59 333 75 323 102C311 135 275 197 282 215C293 246 362 174 417 85L436 90C381 176 327 249 276 249C243 249 231 226 243 190C254 158 287 100 281 89C275 74 216 109 204 139C201 146 192 143 193 134Z" />
+  <path mask="url(#yuhiri-1)"
+    d="M415 89C431 62 452 53 462 56C466 57 465 61 463 65C433 128 401 252 369 289C337 330 291 354 252 353C218 352 212 325 235 302L245 314C230 333 233 340 258 337C287 333 319 310 339 279C367 235 374 164 415 89Z" />
+  <path mask="url(#yuhiri-2)"
+    d="M232 305C267 262 332 263 391 280C426 290 453 295 475 278C470 294 437 306 402 298C337 284 322 276 281 289C263 295 249 305 241 318Z" />
+  <path mask="url(#yuhiri-3)"
+    d="M390 224C415 208 447 175 462 172C484 166 493 176 485 193C472 220 455 257 474 250C497 243 516 204 532 177L543 196C513 248 479 282 451 279C418 277 424 236 447 197C428 209 401 235 386 245Z" />
+  <path mask="url(#yuhiri-4)"
+    d="M530 180C537 164 573 162 562 187C549 218 532 260 553 247C569 238 579 217 592 204L599 219C579 250 552 277 529 274C495 270 511 215 530 180Z" />
+  <path mask="url(#yuhiri-5)"
+    d="M581 221C606 197 686 118 696 74C700 51 670 76 647 134C626 186 612 252 604 273C597 292 572 290 574 262C576 226 618 42 690 43C710 43 722 55 709 87C690 135 624 198 589 232Z" />
+  <path mask="url(#yuhiri-6)"
+    d="M585 266C611 223 658 165 691 165C740 165 686 247 697 253C709 260 746 198 761 174L766 193C734 246 704 285 679 280C639 273 673 208 670 197C667 180 624 239 603 277Z" />
+  <path mask="url(#yuhiri-7)"
+    d="M757 177C770 148 802 157 791 181C783 202 760 263 783 245C807 229 825 203 838 177L850 182C832 219 795 276 760 276C724 276 737 217 757 177Z" />
+  <path mask="url(#yuhiri-8)"
+    d="M825 199C833 187 837 180 842 168L860 171C848 187 840 202 830 215ZM842 187C804 169 850 114 871 144C877 154 867 164 860 173C879 178 912 174 901 200C887 231 864 274 898 243C920 223 939 193 952 168L959 182C933 232 895 281 865 278C825 276 863 208 864 196C865 192 850 191 842 187Z" />
+  <path mask="url(#yuhiri-9)"
+    d="M950 170C963 143 995 146 986 171C975 201 949 268 981 239C994 229 1012 210 1021 198C1025 195 1027 200 1023 207C1008 237 978 277 950 274C915 271 930 213 950 170Z" />
+  <path class="logo-dot" d="M771 126C771 106 795 96 806 110C818 127 795 151 778 141C773 138 771 133 771 126Z" />
+  <path class="logo-star" d="M993 85Q995 110 1019 114Q995 117 986 143Q985 118 960 114Q985 111 993 85Z" />
+</svg>

@@ -1,13 +1,17 @@
 ---
+import Logo from "./Logo.astro";
 import Nav from "./Nav.astro";
 ---
 
-<header class="flex-row justify-center" style="background-color: red;">
-	<div>
-		<a data-astro-reload href="/">
-			logo
-		</a>
-	</div>
+<header class="site-header flex-row items-center justify-center gap-1">
+	<Logo />
 	<Nav />
 	<div>search</div>
 </header>
+
+<style is:global>
+	.site-header {
+		padding: 0.375rem 0.5rem;
+		background-color: Canvas;
+	}
+</style>

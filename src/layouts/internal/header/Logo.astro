@@ -1,0 +1,45 @@
+---
+---
+
+<a class="site-logo shrink-0" href="/" aria-label="Yuhiri 首页" data-logo-intro data-astro-reload>
+	<span class="block" aria-hidden="true">
+		<img src="/logo.svg" crossorigin="anonymous" width="100" height="40" alt="" />
+	</span>
+</a>
+
+<script>
+	document.addEventListener("astro:before-swap", (event) => {
+		event.newDocument.querySelector(".site-logo")?.removeAttribute("data-logo-intro");
+	});
+</script>
+
+<style is:global>
+	.site-logo {
+		color: inherit;
+
+		& > span {
+			background-color: currentColor;
+			mask: url("/logo.svg#still") center / contain no-repeat;
+
+			@media (forced-colors: active) {
+				background-color: LinkText;
+			}
+		}
+
+		& img {
+			visibility: hidden;
+		}
+
+		&:is(:hover, :focus-visible) {
+			color: var(--theme-color);
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition: color 180ms ease;
+
+			&[data-logo-intro] > span {
+				mask-image: url("/logo.svg");
+			}
+		}
+	}
+</style>

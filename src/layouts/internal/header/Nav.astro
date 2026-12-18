@@ -1,8 +1,8 @@
 ---
 ---
 
-<nav style="background-color: aquamarine;">
-	<ul class="flex-row justify-center gap-10">
+<nav class="header-nav">
+	<ul class="flex-row gap-1">
 		<li>1</li>
 		<li>2</li>
 		<li>3</li>
@@ -10,3 +10,13 @@
 		<li>5</li>
 	</ul>
 </nav>
+
+<style is:global>
+	.header-nav {
+		flex-basis: 42rem;
+
+		& ul {
+			justify-content: space-between;
+		}
+	}
+</style>
