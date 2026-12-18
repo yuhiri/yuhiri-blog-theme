@@ -9,7 +9,8 @@ interface Props {
 }
 
 const { text, side = "top", delayDuration, class: className, popupClass, label } = Astro.props;
-const tooltipId = `tooltip-${crypto.randomUUID()}`;
+Astro.locals.tooltipCount = (Astro.locals.tooltipCount ?? 0) + 1;
+const tooltipId = `tooltip-${Astro.locals.tooltipCount}`;
 const delayStyle =
 	delayDuration === undefined
 		? undefined
