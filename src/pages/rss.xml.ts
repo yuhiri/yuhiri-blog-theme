@@ -3,6 +3,7 @@ import type { APIContext } from "astro";
 import config from "YuhiriConfig";
 import { getAllPosts } from "@utils/collector";
 import { getShareImage } from "@utils/share-image";
+import { getPostUrl, getRssUrl, url } from "@utils/url";
 
 // customData 接受 XML 片段，作者名和 URL 要在插入前转义。
 function escapeXml(value: string) {
@@ -14,21 +15,19 @@ function escapeXml(value: string) {
 }
 
 /** 复用文章页的公开路由，确保订阅链接与静态页面一致。 */
-export async function GET({ site, url }: Pick<APIContext, "site" | "url">) {
-  const base = site ?? new URL("/", url);
-  const feedUrl = new URL("/rss.xml", base);
+export async function GET({ site, url: requestUrl }: Pick<APIContext, "site" | "url">) {
+  const base = new URL(url("/"), site ?? requestUrl);
+  const feedUrl = new URL(getRssUrl(), base);
   const posts = await getAllPosts();
   const items = await Promise.all(
     posts.map(async ({ params, props }) => {
       const { title, date, description, author, category, tags, cover } = props.entry.data;
       const thumbnail = await getShareImage(cover, base);
       const categories: string[] = [...(category ? [category] : []), ...(tags ?? [])];
-      // Astro 先转义路由参数中的 ? 和 #，再对静态输出路径编码。
-      const slug = params.post.normalize().replaceAll("?", "%3F").replaceAll("#", "%23");
 
       return {
         title: title.trim() || props.entry.id,
-        link: encodeURI(`/posts/${slug}/`),
+        link: getPostUrl(params.post),
         pubDate: date,
         description: description ?? undefined,
         categories: [...new Set(categories)],

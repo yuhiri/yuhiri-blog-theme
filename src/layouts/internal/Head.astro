@@ -9,6 +9,7 @@ interface Props {
 
 import { ClientRouter } from "astro:transitions";
 import config from "YuhiriConfig";
+import { getRssUrl } from "@utils/url";
 import { favicons } from "../../integrations/favicon";
 
 const { title, description, keywords, ogType = "website", ogImage } = Astro.props;
@@ -35,7 +36,7 @@ import "@assets/css/global.css";
 		rel="alternate"
 		type="application/rss+xml"
 		title={config.title}
-		href={new URL("/rss.xml", Astro.site ?? Astro.url)}
+		href={new URL(getRssUrl(), Astro.site ?? Astro.url)}
 	/>
 
 	<meta name="referrer" content="no-referrer" />

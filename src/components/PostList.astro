@@ -1,5 +1,6 @@
 ---
 import type { PostPath } from "@utils/collector";
+import { getPostUrl } from "@utils/url";
 
 import PostCard from "./PostCard.astro";
 
@@ -12,7 +13,7 @@ const { articles } = Astro.props;
 		return (
 			<li>
 				<PostCard
-					url={`posts/${p.params.post}/`}
+					url={getPostUrl(p.params.post)}
 					cover={cover}
 					title={title}
 					date={date}

@@ -1,11 +1,12 @@
 ---
 import eggUrl from "@utils/egg-url";
+import { getRssUrl } from "@utils/url";
 ---
 
 <footer id="footer" class="flex-row justify-center" style="background-color: blue">
 	<p>
 		&copy; <span id="copyright-year">{2026}</span> {"Yuhiri"}. All Rights Reserved. /
-		<a target="_blank" href="/rss.xml">
+		<a target="_blank" href={getRssUrl()}>
 			RSS
 		</a>{" "}
 		/
