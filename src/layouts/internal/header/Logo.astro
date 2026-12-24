@@ -2,6 +2,7 @@
 ---
 
 <a
+	id="logo"
 	class="site-logo shrink-0 justify-self-start color-inherit"
 	href="/"
 	aria-label="Yuhiri 首页"
@@ -15,7 +16,7 @@
 
 <script>
 	document.addEventListener("astro:before-swap", (event) => {
-		event.newDocument.querySelector(".site-logo")?.removeAttribute("data-logo-intro");
+		event.newDocument.getElementById("logo")?.removeAttribute("data-logo-intro");
 	});
 </script>
 

@@ -4,20 +4,33 @@ import Nav from "./Nav.astro";
 import Search from "./Search.astro";
 ---
 
-<header class="grid items-center" data-header-intro>
+<header id="header" class="grid items-center" data-header-intro>
 	<Logo />
 	<Nav />
 	<Search />
 </header>
 
 <script>
+	// 离开页面顶部后，相对滚动起点移动 8px 才判断显隐，避免触控板轻微抖动时反复切换。
 	const scrollThreshold = 8;
-	let header = document.querySelector("header");
+	// 鼠标进入视口顶部 8px 范围时，无需向上滚动就能唤出页头。
+	const revealDistance = 8;
+	let header = document.getElementById("header");
 	let scrollAnchor = window.scrollY;
 
+	// Astro 切页后要改用新的页头和滚动起点，入场动画只在首次加载时播放。
 	document.addEventListener("astro:after-swap", () => {
-		header = document.querySelector("header");
+		header = document.getElementById("header");
 		header?.removeAttribute("data-header-intro");
+		scrollAnchor = window.scrollY;
+	});
+
+	window.addEventListener("pointermove", (event) => {
+		if (event.clientY > revealDistance || event.pointerType !== "mouse") return;
+		if (!header?.hasAttribute("data-hidden")) return;
+
+		header.removeAttribute("data-hidden");
+		// 从唤出位置重新计算向下滚动的距离，避免沿用隐藏期间的起点。
 		scrollAnchor = window.scrollY;
 	});
 
@@ -26,14 +39,19 @@ import Search from "./Search.astro";
 		() => {
 			if (!header) return;
 
+			// 忽略顶部回弹产生的负值。页面顶部一个页头高度内始终显示导航。
 			const position = Math.max(0, window.scrollY);
 			const nearTop = position <= header.offsetHeight;
 			const hidden = header.hasAttribute("data-hidden");
+			// 隐藏时记录最大的 scrollY，计算向上滚了多远。
+			// 显示时记录最小的 scrollY，计算向下滚了多远。
 			scrollAnchor = hidden ? Math.max(scrollAnchor, position) : Math.min(scrollAnchor, position);
 			if (!nearTop && Math.abs(position - scrollAnchor) < scrollThreshold) return;
 
-			const interacting = header.querySelector(':focus-visible, [aria-expanded="true"]');
-			header.toggleAttribute("data-hidden", !nearTop && !hidden && !interacting);
+			// 只在准备隐藏时检查焦点和菜单状态，避免打断用户正在进行的操作。
+			const shouldHide =
+				!nearTop && !hidden && !header.querySelector(':focus-visible, [aria-expanded="true"]');
+			header.toggleAttribute("data-hidden", shouldHide);
 			scrollAnchor = position;
 		},
 		{ passive: true },

@@ -8,26 +8,29 @@ const itemClass =
 	"nav-item relative isolate flex-row items-center gap-1/4 whitespace-nowrap color-inherit transition";
 ---
 
-<nav class="header-nav" aria-label="主导航">
+<nav id="nav" class="header-nav" aria-label="主导航">
 	<ul class="flex-row">
-		{navigators.map(({ label, href, icon, children }) => {
+		{navigators.map(({ label, href, icon, children }, index) => {
 			const submenu = children?.length ? children : null;
-			const Item = submenu ? "button" : href ? "a" : "span";
+			const submenuId = submenu ? `nav-submenu-${index}` : undefined;
+			const Item = href ? "a" : submenu ? "button" : "span";
+			const isButton = Item === "button";
 
 			return (
 				<li class={submenu && "relative"}>
 					<Item
-						class:list={[itemClass, submenu && "cursor-pointer"]}
-						href={Item === "a" ? href : undefined}
-						type={submenu ? "button" : undefined}
+						class:list={[itemClass, isButton && "cursor-pointer"]}
+						href={href || undefined}
+						type={isButton ? "button" : undefined}
 						aria-expanded={submenu ? "false" : undefined}
+						aria-controls={submenuId}
 					>
 						{icon && <Icon name={icon} aria-hidden="true" />}
 						{label}
-						{submenu && <Icon name="mdi:chevron-down" class="transition" aria-hidden="true" />}
+						{isButton && <Icon name="mdi:chevron-down" class="transition" aria-hidden="true" />}
 					</Item>
 					{submenu && (
-						<ul class="nav-submenu absolute min-w-full w-max p-1/4 transition">
+						<ul id={submenuId} class="nav-submenu absolute min-w-full w-max p-1/4 transition">
 							{submenu.map((child) => {
 								const Link = child.href ? "a" : "span";
 								return (
@@ -48,34 +51,65 @@ const itemClass =
 </nav>
 
 <script>
+	// 鼠标停留 120 毫秒再展开，避免横穿导航栏时误开菜单。
+	const hoverDelay = 120;
+	let hoverTimer: number | undefined;
+	let triggers: Iterable<HTMLElement> = [];
+
+	// Astro 切页会替换导航节点。刷新触发项列表，让 Esc 只操作当前页的菜单。
 	function setupSubmenus() {
-		for (const button of document.querySelectorAll<HTMLButtonElement>(".header-nav button")) {
-			const group = button.closest("li");
+		window.clearTimeout(hoverTimer);
+		const nav = document.getElementById("nav");
+		triggers = nav?.querySelectorAll<HTMLElement>("[aria-controls]") ?? [];
+		for (const trigger of triggers) {
+			// 触发项和子菜单共用一个 li，鼠标从标题移入子菜单时仍在组内。
+			const group = trigger.closest("li");
 			if (!group) continue;
 
+			// CSS 根据 aria-expanded 显示子菜单，Header 也据此判断能否隐藏。
 			const setOpen = (open: boolean) => {
-				button.ariaExpanded = String(open);
+				trigger.ariaExpanded = String(open);
+			};
+			const focusFirstLink = () => {
+				setOpen(true);
+				// 紧邻触发项的 ul 是子菜单。跳过没有链接的纯文本项。
+				trigger.nextElementSibling?.querySelector("a")?.focus();
 			};
 
 			group.addEventListener("pointerenter", (event) => {
-				if (event.pointerType === "mouse") setOpen(true);
+				if (event.pointerType === "mouse" && trigger.ariaExpanded !== "true") {
+					hoverTimer = window.setTimeout(() => setOpen(true), hoverDelay);
+				}
 			});
 			group.addEventListener("pointerleave", (event) => {
-				if (event.pointerType === "mouse" && !group.querySelector(":focus-visible")) setOpen(false);
-			});
-			group.addEventListener("focusin", () => {
-				if (group.querySelector(":focus-visible")) setOpen(true);
+				if (event.pointerType !== "mouse") return;
+				window.clearTimeout(hoverTimer);
+				// 键盘用户还在组内操作时，鼠标移出也要保留菜单。
+				if (!group.querySelector(":focus-visible")) setOpen(false);
 			});
 			group.addEventListener("focusout", (event) => {
+				// relatedTarget 是下一个获得焦点的元素。组内按 Tab 切换时保持展开。
 				if (!group.contains(event.relatedTarget as Node | null)) setOpen(false);
 			});
-			button.addEventListener("click", (event) => {
-				if (event.detail === 0) {
-					setOpen(true);
-					group.querySelector("a")?.focus();
-				} else {
-					setOpen(event.pointerType === "mouse" || button.ariaExpanded !== "true");
-				}
+			trigger.addEventListener("keydown", (event) => {
+				if (event.key !== "ArrowDown") return;
+				// ↓ 用于进入子菜单，避免同时滚动页面。
+				event.preventDefault();
+				focusFirstLink();
+			});
+			// “归档”等链接保留原生点击跳转。用 Tab 聚焦时展开，方便继续访问子项。
+			if (trigger instanceof HTMLAnchorElement) {
+				trigger.addEventListener("focus", () => {
+					if (trigger.matches(":focus-visible")) setOpen(true);
+				});
+				continue;
+			}
+			// 只有无地址的分组按钮才切换菜单。按下时取消悬停计时，避免重复触发。
+			trigger.addEventListener("pointerdown", () => window.clearTimeout(hoverTimer));
+			trigger.addEventListener("click", (event) => {
+				// 键盘等方式触发的点击通常没有点击计数，直接把焦点送入子菜单。
+				if (event.detail === 0) focusFirstLink();
+				else setOpen(trigger.ariaExpanded !== "true");
 			});
 		}
 	}
@@ -84,12 +118,12 @@ const itemClass =
 	document.addEventListener("astro:after-swap", setupSubmenus);
 	document.addEventListener("keydown", (event) => {
 		if (event.key !== "Escape") return;
-		const openMenus = document.querySelectorAll<HTMLButtonElement>(
-			'.header-nav [aria-expanded="true"]',
-		);
-		for (const button of openMenus) {
-			if (button.closest("li")?.matches(":focus-within")) button.focus();
-			button.ariaExpanded = "false";
+		window.clearTimeout(hoverTimer);
+		for (const trigger of triggers) {
+			if (trigger.ariaExpanded !== "true") continue;
+			// 焦点在子菜单内时先移回触发项，再收起菜单，避免聚焦链接时重新展开。
+			if (trigger.nextElementSibling?.matches(":focus-within")) trigger.focus();
+			trigger.ariaExpanded = "false";
 		}
 	});
 </script>

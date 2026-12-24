@@ -47,7 +47,8 @@ const delayStyle =
 		const trigger = event.target;
 		if (!(trigger instanceof HTMLElement) || !trigger.classList.contains("tooltip")) return;
 
-		const content = trigger.querySelector<HTMLElement>(":scope > .tooltip-content");
+		const contentId = trigger.getAttribute("aria-describedby");
+		const content = contentId ? document.getElementById(contentId) : null;
 		if (!content) return;
 		trigger.removeAttribute("data-dismissed");
 

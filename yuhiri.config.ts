@@ -11,10 +11,11 @@ const config = {
     { label: "首页", href: "/", icon: "mdi:home" },
     {
       label: "归档",
+      href: "/archive/",
       icon: "mdi:folder",
       children: [
-        { label: "分类", href: "/", icon: "mdi:format-list-bulleted" },
-        { label: "标签", href: "/", icon: "mdi:tag" },
+        { label: "分类", href: "/categories/", icon: "mdi:format-list-bulleted" },
+        { label: "标签", href: "/tags/", icon: "mdi:tag" },
       ],
     },
     { label: "留言板", href: "/", icon: "mdi:chat" },
