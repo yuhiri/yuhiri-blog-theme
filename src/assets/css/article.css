@@ -2,6 +2,10 @@ article {
   line-height: 1.65;
 }
 
+article a[href] {
+  text-decoration: underline;
+}
+
 article img {
   max-inline-size: 100%;
   block-size: auto;

@@ -7,6 +7,20 @@ const config = {
   description: "Yuhiri 的个人博客",
   // 站点地址 带http/https协议头或者显式声明undefined
   site: "https://yuhiri.me/",
+  navigators: [
+    { label: "首页", href: "/", icon: "mdi:home" },
+    {
+      label: "归档",
+      icon: "mdi:folder",
+      children: [
+        { label: "分类", href: "/", icon: "mdi:format-list-bulleted" },
+        { label: "标签", href: "/", icon: "mdi:tag" },
+      ],
+    },
+    { label: "留言板", href: "/", icon: "mdi:chat" },
+    { label: "友链", href: "/", icon: "mdi:link" },
+    { label: "关于", href: "/", icon: "mdi:account" },
+  ],
 } satisfies Configuration;
 
 export default config;

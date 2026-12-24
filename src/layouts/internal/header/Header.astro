@@ -4,8 +4,38 @@ import Nav from "./Nav.astro";
 import Search from "./Search.astro";
 ---
 
-<header class="site-header flex-row items-center justify-center gap-1">
+<header class="grid items-center" data-header-intro>
 	<Logo />
 	<Nav />
 	<Search />
 </header>
+
+<script>
+	const scrollThreshold = 8;
+	let header = document.querySelector("header");
+	let scrollAnchor = window.scrollY;
+
+	document.addEventListener("astro:after-swap", () => {
+		header = document.querySelector("header");
+		header?.removeAttribute("data-header-intro");
+		scrollAnchor = window.scrollY;
+	});
+
+	window.addEventListener(
+		"scroll",
+		() => {
+			if (!header) return;
+
+			const position = Math.max(0, window.scrollY);
+			const nearTop = position <= header.offsetHeight;
+			const hidden = header.hasAttribute("data-hidden");
+			scrollAnchor = hidden ? Math.max(scrollAnchor, position) : Math.min(scrollAnchor, position);
+			if (!nearTop && Math.abs(position - scrollAnchor) < scrollThreshold) return;
+
+			const interacting = header.querySelector(':focus-visible, [aria-expanded="true"]');
+			header.toggleAttribute("data-hidden", !nearTop && !hidden && !interacting);
+			scrollAnchor = position;
+		},
+		{ passive: true },
+	);
+</script>

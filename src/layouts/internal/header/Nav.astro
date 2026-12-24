@@ -1,22 +1,205 @@
 ---
+import { Icon } from "astro-icon/components";
+import config from "YuhiriConfig";
+import type { NavItem } from "../../../types/config";
+
+const navigators: NavItem[] = config.navigators;
+const itemClass =
+	"nav-item relative isolate flex-row items-center gap-1/4 whitespace-nowrap color-inherit transition";
 ---
 
-<nav class="header-nav">
-	<ul class="flex-row gap-1">
-		<li>1</li>
-		<li>2</li>
-		<li>3</li>
-		<li>4</li>
-		<li>5</li>
+<nav class="header-nav" aria-label="主导航">
+	<ul class="flex-row">
+		{navigators.map(({ label, href, icon, children }) => {
+			const submenu = children?.length ? children : null;
+			const Item = submenu ? "button" : href ? "a" : "span";
+
+			return (
+				<li class={submenu && "relative"}>
+					<Item
+						class:list={[itemClass, submenu && "cursor-pointer"]}
+						href={Item === "a" ? href : undefined}
+						type={submenu ? "button" : undefined}
+						aria-expanded={submenu ? "false" : undefined}
+					>
+						{icon && <Icon name={icon} aria-hidden="true" />}
+						{label}
+						{submenu && <Icon name="mdi:chevron-down" class="transition" aria-hidden="true" />}
+					</Item>
+					{submenu && (
+						<ul class="nav-submenu absolute min-w-full w-max p-1/4 transition">
+							{submenu.map((child) => {
+								const Link = child.href ? "a" : "span";
+								return (
+									<li>
+										<Link class={itemClass} href={child.href}>
+											{child.icon && <Icon name={child.icon} aria-hidden="true" />}
+											{child.label}
+										</Link>
+									</li>
+								);
+							})}
+						</ul>
+					)}
+				</li>
+			);
+		})}
 	</ul>
 </nav>
 
+<script>
+	function setupSubmenus() {
+		for (const button of document.querySelectorAll<HTMLButtonElement>(".header-nav button")) {
+			const group = button.closest("li");
+			if (!group) continue;
+
+			const setOpen = (open: boolean) => {
+				button.ariaExpanded = String(open);
+			};
+
+			group.addEventListener("pointerenter", (event) => {
+				if (event.pointerType === "mouse") setOpen(true);
+			});
+			group.addEventListener("pointerleave", (event) => {
+				if (event.pointerType === "mouse" && !group.querySelector(":focus-visible")) setOpen(false);
+			});
+			group.addEventListener("focusin", () => {
+				if (group.querySelector(":focus-visible")) setOpen(true);
+			});
+			group.addEventListener("focusout", (event) => {
+				if (!group.contains(event.relatedTarget as Node | null)) setOpen(false);
+			});
+			button.addEventListener("click", (event) => {
+				if (event.detail === 0) {
+					setOpen(true);
+					group.querySelector("a")?.focus();
+				} else {
+					setOpen(event.pointerType === "mouse" || button.ariaExpanded !== "true");
+				}
+			});
+		}
+	}
+
+	setupSubmenus();
+	document.addEventListener("astro:after-swap", setupSubmenus);
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		const openMenus = document.querySelectorAll<HTMLButtonElement>(
+			'.header-nav [aria-expanded="true"]',
+		);
+		for (const button of openMenus) {
+			if (button.closest("li")?.matches(":focus-within")) button.focus();
+			button.ariaExpanded = "false";
+		}
+	});
+</script>
+
 <style is:global>
 	.header-nav {
-		flex-basis: 42rem;
+		--nav-hover: color-mix(in srgb, var(--theme-color) 10%, Canvas);
+		--nav-active: color-mix(in srgb, var(--theme-color) 5%, Canvas);
+		color: color-mix(in srgb, CanvasText 75%, Canvas);
+		font-family: var(--bold-font);
 
-		& ul {
-			justify-content: space-between;
+		.nav-item {
+			height: 2.75rem;
+			padding: 0 1.25rem;
+			border-radius: var(--card-radius);
+		}
+
+		& button {
+			border: 0;
+			background: none;
+			font: inherit;
+		}
+
+		& :is(a, button) {
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				border-radius: inherit;
+				scale: 0.85;
+			}
+
+			&:is(:hover, :focus-visible, [aria-expanded="true"]) {
+				color: var(--theme-color);
+
+				&::before {
+					background: var(--nav-hover);
+					scale: 1;
+				}
+			}
+
+			&:active::before {
+				background: var(--nav-active);
+			}
+		}
+
+		.nav-submenu {
+			z-index: 1;
+			top: 100%;
+			left: 50%;
+			translate: -50% -0.25rem;
+			border-radius: var(--card-radius);
+			background: Canvas;
+			box-shadow: 0 0.25rem 1rem #0002;
+			visibility: hidden;
+			opacity: 0;
+
+			.nav-item {
+				height: 2.5rem;
+				padding: 0 1rem;
+			}
+		}
+
+		& [aria-expanded="true"] {
+			& > [data-icon="mdi:chevron-down"] {
+				rotate: 180deg;
+			}
+
+			& + .nav-submenu {
+				visibility: visible;
+				opacity: 1;
+				translate: -50% 0;
+			}
+		}
+
+		@media (scripting: none) {
+			& li:is(:hover, :focus-within) > .nav-submenu {
+				visibility: visible;
+				opacity: 1;
+				translate: -50% 0;
+			}
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			.nav-item {
+				transition-property: color, scale;
+
+				&::before {
+					transition-property: background-color, scale;
+					transition-duration: inherit;
+					transition-timing-function: ease-out;
+				}
+			}
+
+			& :is(a, button):active {
+				scale: 0.95;
+			}
+
+			& [data-icon="mdi:chevron-down"] {
+				transition-property: rotate;
+			}
+
+			.nav-submenu {
+				transition-property: opacity, translate, visibility;
+			}
+
+			&:focus-within .nav-submenu {
+				transition-property: opacity, translate;
+			}
 		}
 	}
 </style>
