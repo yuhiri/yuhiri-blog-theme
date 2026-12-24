@@ -13,3 +13,8 @@ export function getPostUrl(post: string): string {
 export function getRssUrl(): string {
   return url("rss.xml");
 }
+
+/** 统一指向索引，文章增多后仍能发现所有分片。 */
+export function getSitemapUrl(): string {
+  return url("sitemap-index.xml");
+}

@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 import mdx from "@astrojs/mdx";
+import sitemap from "@astrojs/sitemap";
 
 import { satteri } from "@astrojs/markdown-satteri";
 import { satteriMark } from "@mirrordown/sat-mark";
@@ -70,6 +71,7 @@ export default defineConfig({
     }),
     expressiveCode({ themes: ["dracula", "dracula-soft"] }),
     mdx(),
+    sitemap(),
     playformCompress({
       CSS: false,
       Image: false,

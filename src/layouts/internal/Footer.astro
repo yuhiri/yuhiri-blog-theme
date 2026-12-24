@@ -1,18 +1,26 @@
 ---
 import eggUrl from "@utils/egg-url";
-import { getRssUrl } from "@utils/url";
+import { getRssUrl, getSitemapUrl } from "@utils/url";
 ---
 
-<footer id="footer" class="flex-row justify-center" style="background-color: blue">
+<footer
+	id="footer"
+	class="flex-row justify-center"
+	style="background-color: blue; min-height: 100px"
+>
 	<p>
 		&copy; <span id="copyright-year">{2026}</span> {"Yuhiri"}. All Rights Reserved. /
 		<a target="_blank" href={getRssUrl()}>
 			RSS
-		</a>{" "}
-		/
-		<a target="_blank" href="/sitemap">
-			Sitemap
 		</a>
+		{Astro.site && (
+			<>
+				{" / "}
+				<a target="_blank" href={getSitemapUrl()}>
+					Sitemap
+				</a>
+			</>
+		)}
 		<br />
 	</p>
 	<p>
@@ -25,6 +33,7 @@ import { getRssUrl } from "@utils/url";
 			Yuhiri
 		</a>
 	</p>
+	<br />
 	<p>
 		<a href="https://icp.gov.moe/?keyword=20240525" target="_blank">
 			萌ICP备20240525号
