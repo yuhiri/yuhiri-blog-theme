@@ -1,6 +1,6 @@
 ---
 import eggUrl from "@utils/egg-url";
-import { getRssUrl, getSitemapUrl } from "@utils/url";
+import { getSitemapUrl, url } from "@utils/url";
 ---
 
 <footer
@@ -10,9 +10,7 @@ import { getRssUrl, getSitemapUrl } from "@utils/url";
 >
 	<p>
 		&copy; <span id="copyright-year">{2026}</span> {"Yuhiri"}. All Rights Reserved. /
-		<a target="_blank" href={getRssUrl()}>
-			RSS
-		</a>
+		<a href={url("rss/")}>RSS</a>
 		{Astro.site && (
 			<>
 				{" / "}

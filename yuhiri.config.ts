@@ -7,6 +7,7 @@ const config = {
   description: "Yuhiri 的个人博客",
   // 站点地址 带http/https协议头或者显式声明undefined
   site: "https://yuhiri.me/",
+  rss: { previewLimit: 6 },
   navigators: [
     { label: "首页", href: "/", icon: "mdi:home" },
     {

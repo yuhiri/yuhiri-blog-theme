@@ -9,7 +9,7 @@ export function getPostUrl(post: string): string {
   return url(encodeURI(`posts/${slug}/`));
 }
 
-/** 页脚、订阅发现和 RSS 自引用共用同一个文件路径。 */
+/** 订阅页、阅读器自动发现和 RSS 自引用共用同一个 XML 地址。 */
 export function getRssUrl(): string {
   return url("rss.xml");
 }

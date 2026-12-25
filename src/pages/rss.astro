@@ -1,0 +1,39 @@
+---
+import type { ComponentProps } from "astro/types";
+
+import { Head, Header, Main, Footer } from "@layouts";
+import RssGuide from "@components/RssGuide.astro";
+
+import { getAllPosts } from "@utils/collector";
+import { getRssUrl } from "@utils/url";
+import config from "YuhiriConfig";
+
+const headProps = {
+	title: `RSS 订阅 | ${config.title}`,
+	description: `通过 RSS 阅读器订阅 ${config.title}，查看最近更新的文章。`,
+} satisfies ComponentProps<typeof Head>;
+
+const feedUrl = new URL(getRssUrl(), Astro.site ?? Astro.url).href;
+const { previewLimit } = config.rss;
+if (!Number.isSafeInteger(previewLimit) || previewLimit < 1) {
+	throw new RangeError("yuhiri.config.ts 中的 rss.previewLimit 必须是正整数");
+}
+
+const posts = (await getAllPosts())
+	.sort(
+		(first, second) =>
+			second.props.entry.data.date.getTime() - first.props.entry.data.date.getTime(),
+	)
+	.slice(0, previewLimit);
+---
+
+<html lang="zh">
+	<Head {...headProps} />
+	<body>
+		<Header />
+		<Main>
+			<RssGuide feedUrl={feedUrl} posts={posts} />
+		</Main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,352 @@
+---
+import { Icon } from "astro-icon/components";
+import type { PostPath } from "@utils/collector";
+import { getPostUrl } from "@utils/url";
+import config from "YuhiriConfig";
+
+interface Props {
+	feedUrl: string;
+	posts: PostPath[];
+}
+
+const { feedUrl, posts } = Astro.props;
+---
+
+<div class="rss-guide grid grid-cols-1 gap-1">
+	<section class="rss-intro flex-row items-center gap-1">
+		<span class="rss-mark grid place-items-center shrink-0">
+			<Icon name="mdi:rss" size="1.875rem" aria-hidden="true" />
+		</span>
+		<div class="grid gap-1/4">
+			<h1 class="flex-row items-center gap-1/2 m-0">RSS 订阅</h1>
+			<p class="m-0">通过 RSS 阅读器获取 {config.title} 的最新文章。</p>
+		</div>
+	</section>
+
+	<section class="grid gap-1">
+		<div class="grid gap-1/2">
+			<h2 class="flex-row items-center gap-1/2 m-0">
+				<Icon name="mdi:link-variant" aria-hidden="true" />
+				订阅地址
+			</h2>
+			<p class="m-0">复制下方地址，在阅读器中选择「添加订阅」，粘贴地址并确认。</p>
+		</div>
+		<div class="rss-address flex-row flex-wrap items-center gap-3/4">
+			<code id="rss-url" class="min-w-0 wrap-anywhere">
+				{feedUrl}
+			</code>
+			<div class="rss-actions flex-row flex-wrap gap-1/2">
+				<button
+					id="rss-copy"
+					type="button"
+					class="rss-copy flex-row items-center justify-center gap-1/2 cursor-pointer transition"
+					disabled
+				>
+					<Icon name="mdi:content-copy" aria-hidden="true" />
+					<Icon name="mdi:check" aria-hidden="true" />
+					<Icon name="mdi:alert-circle-outline" aria-hidden="true" />
+					<span aria-live="polite">复制链接</span>
+				</button>
+				<a
+					class="rss-xml flex-row items-center justify-center gap-1/2 transition"
+					href={feedUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<Icon name="mdi:open-in-new" aria-hidden="true" />
+					查看 XML
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="grid gap-1">
+		<h2 class="flex-row items-center gap-1/2 m-0">
+			<Icon name="mdi:text-box-outline" aria-hidden="true" />
+			最近更新
+		</h2>
+		{posts.length === 0 ? (
+			<p class="m-0">暂无公开文章</p>
+		) : (
+			<ul class="rss-posts grid gap-3/4">
+				{posts.map(({ params, props: { entry } }) => {
+					const { title, date, category, description } = entry.data;
+					const dateLabel = date.toISOString().slice(0, 10);
+					const excerpt = description?.trim();
+					const href = getPostUrl(params.post);
+					const Row = excerpt ? "details" : "a";
+					const Heading = excerpt ? "summary" : "span";
+
+					return (
+						<li class="min-w-0 transition">
+							<Row name={excerpt ? "rss-posts" : undefined} href={excerpt ? undefined : href}>
+								<Heading class="rss-row flex-row flex-wrap items-center gap-1/2 cursor-pointer transition">
+									<span class="rss-title min-w-0 overflow-hidden whitespace-nowrap text-ellipsis wrap-anywhere">
+										{title.trim() || entry.id}
+									</span>
+									<span class="flex-row items-center gap-1/2 min-w-0 ml-auto">
+										{category?.trim() && (
+											<span class="rss-category overflow-hidden whitespace-nowrap text-ellipsis">
+												{category.trim()}
+											</span>
+										)}
+										<time class="shrink-0" datetime={dateLabel}>
+											{dateLabel}
+										</time>
+										<Icon
+											name={excerpt ? "mdi:chevron-right" : "mdi:arrow-top-right"}
+											class="shrink-0"
+											aria-hidden="true"
+										/>
+									</span>
+								</Heading>
+								{excerpt && (
+									<div class="rss-excerpt grid gap-1/2 wrap-anywhere">
+										<p class="m-0">{excerpt}</p>
+										<a class="flex-row items-center gap-1/4 justify-self-start" href={href}>
+											阅读原文
+											<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+										</a>
+									</div>
+								)}
+							</Row>
+						</li>
+					);
+				})}
+			</ul>
+		)}
+	</section>
+</div>
+
+<script>
+	function setupRssCopy() {
+		const button = document.getElementById("rss-copy");
+		const label = button?.querySelector("span");
+		const feedUrl = document.getElementById("rss-url")?.textContent.trim();
+		if (!(button instanceof HTMLButtonElement) || !label || !feedUrl) return;
+
+		let resetTimer: number | undefined;
+		button.disabled = false;
+		button.onclick = async () => {
+			if (button.ariaBusy === "true") return;
+			button.ariaBusy = "true";
+			window.clearTimeout(resetTimer);
+			try {
+				await navigator.clipboard.writeText(feedUrl);
+				button.dataset.state = "success";
+				label.textContent = "已复制";
+			} catch {
+				button.dataset.state = "error";
+				label.textContent = "请手动复制";
+			}
+			button.ariaBusy = "false";
+			resetTimer = window.setTimeout(
+				() => {
+					delete button.dataset.state;
+					label.textContent = "复制链接";
+				},
+				button.dataset.state === "success" ? 2000 : 3000,
+			);
+		};
+	}
+
+	setupRssCopy();
+	document.addEventListener("astro:after-swap", setupRssCopy);
+</script>
+
+<style is:global>
+	body:has(.rss-guide) {
+		--rss-surface: color-mix(in srgb, var(--theme-color) 6%, white);
+		background-color: var(--rss-surface);
+	}
+
+	.rss-guide {
+		--rss-border: 1px solid color-mix(in srgb, var(--theme-color) 18%, #d5d9dc);
+		--rss-fill: color-mix(in srgb, var(--theme-color) 11%, white);
+		--rss-accent-fill: color-mix(in srgb, var(--theme-color) 16%, white);
+		--rss-radius: calc(var(--card-radius) * 1.5);
+		--rss-ink: #293536;
+		--rss-muted: #546263;
+		padding: 1rem 0 2rem;
+		color: var(--rss-ink);
+	}
+
+	.rss-guide > section {
+		padding: 1.5rem clamp(1rem, 4vw, 1.5rem);
+		border-radius: calc(var(--card-radius) * 2);
+		background: #fff;
+	}
+
+	.rss-guide .rss-intro {
+		padding: 2rem clamp(1rem, 5vw, 2rem);
+	}
+
+	.rss-guide h1 {
+		font-size: 1.875rem;
+		line-height: 1.2;
+	}
+
+	.rss-guide h1::before {
+		content: "";
+		width: 0.25rem;
+		height: 1.25rem;
+		border-radius: 1rem;
+		background: var(--theme-color);
+	}
+
+	.rss-guide h2 {
+		font-size: 1.125rem;
+	}
+
+	.rss-guide h2 svg {
+		font-size: 1.25rem;
+		color: var(--theme-color);
+	}
+
+	.rss-guide p,
+	.rss-guide .rss-address {
+		font-size: 0.875rem;
+	}
+
+	.rss-guide a {
+		color: var(--theme-color);
+	}
+
+	.rss-guide .rss-intro p {
+		font-size: 1rem;
+	}
+
+	.rss-guide :is(p, time) {
+		color: var(--rss-muted);
+	}
+
+	.rss-guide :is(a, button, summary):focus-visible {
+		outline: 2px solid var(--theme-color);
+		outline-offset: 2px;
+	}
+
+	.rss-guide :is(.rss-mark, .rss-copy) {
+		background: var(--theme-color);
+		color: #fff;
+		border-radius: var(--rss-radius);
+		box-shadow: 0 1px 2px #0001;
+	}
+
+	.rss-guide .rss-mark {
+		width: 3.5rem;
+		height: 3.5rem;
+	}
+
+	.rss-guide :is(code, .rss-xml) {
+		border-radius: var(--rss-radius);
+		border: var(--rss-border);
+		background: var(--rss-fill);
+		color: var(--rss-ink);
+	}
+
+	.rss-guide code {
+		flex: 1 1 14rem;
+		padding: 0.75rem 1rem;
+		font: 0.875rem/1.5 var(--code-font);
+		user-select: all;
+	}
+
+	.rss-guide .rss-actions > * {
+		padding: 0.625rem 0.875rem;
+		font-family: var(--bold-font);
+	}
+
+	.rss-guide .rss-actions svg {
+		font-size: 1.125rem;
+	}
+
+	.rss-guide .rss-copy {
+		min-width: 8rem;
+		border: none;
+	}
+
+	.rss-guide .rss-copy:hover {
+		background: color-mix(in srgb, var(--theme-color) 90%, white);
+	}
+
+	.rss-guide .rss-copy:active {
+		scale: 0.95;
+	}
+
+	.rss-guide [data-state] [data-icon="mdi:content-copy"],
+	.rss-guide button:not([data-state="success"]) [data-icon="mdi:check"],
+	.rss-guide button:not([data-state="error"]) [data-icon="mdi:alert-circle-outline"] {
+		display: none;
+	}
+
+	.rss-guide .rss-xml:hover {
+		background: var(--rss-accent-fill);
+	}
+
+	.rss-guide .rss-posts li {
+		border: var(--rss-border);
+		border-radius: var(--rss-radius);
+		background: var(--rss-surface);
+	}
+
+	.rss-guide :is(time, .rss-category) {
+		font-size: 0.75rem;
+		line-height: 1.625;
+	}
+
+	.rss-guide .rss-excerpt a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.rss-guide .rss-posts li:is(:hover, :focus-within, :has(details[open])) {
+		background: var(--rss-fill);
+	}
+
+	.rss-guide .rss-row {
+		padding: 0.9375rem 1rem;
+		color: var(--rss-ink);
+		border-radius: var(--rss-radius);
+	}
+
+	.rss-guide summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.rss-guide .rss-row:is(:hover, :focus-visible),
+	.rss-guide details[open] summary {
+		color: var(--theme-color);
+	}
+
+	.rss-guide time {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.rss-guide .rss-title {
+		flex: 1 1 4.5rem;
+		font-family: var(--bold-font);
+	}
+
+	.rss-guide .rss-category {
+		max-width: 5rem;
+		padding: 0.125rem 0.5rem;
+		border-radius: 1rem;
+		background: var(--rss-accent-fill);
+		color: var(--rss-ink);
+	}
+
+	.rss-guide details[open] summary svg {
+		rotate: 90deg;
+	}
+
+	.rss-guide details[open] .rss-title {
+		flex-basis: auto;
+		white-space: normal;
+	}
+
+	.rss-guide .rss-excerpt {
+		padding: 0 1rem 1rem;
+		font-size: 0.875rem;
+		line-height: 1.75;
+	}
+</style>
