@@ -134,6 +134,10 @@ main {
   padding: 0.25rem;
 }
 
+.p-1 {
+  padding: 1rem;
+}
+
 .grid {
   display: grid;
 }

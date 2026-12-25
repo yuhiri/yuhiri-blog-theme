@@ -20,7 +20,7 @@ async function renderPage() {
   });
 }
 
-test("订阅页按配置预览最新公开文章，有摘要的条目组成默认收起的手风琴", async () => {
+test("订阅页按配置预览最新公开文章，整张卡片直接链接到原文", async () => {
   vi.mocked(getCollection).mockResolvedValue(
     [4, 8, 6, 7, 5].map((day) => ({
       collection: "posts" as const,
@@ -36,20 +36,25 @@ test("订阅页按配置预览最新公开文章，有摘要的条目组成默�
   );
 
   const html = await renderPage();
-  const slugs = Array.from(html.matchAll(/href="\/blog\/posts\/([^"]+)\/"/g), (match) => match[1]);
-  expect(slugs).toEqual(["post-7", expect.stringMatching(/^[a-f0-9]{16}$/), "post-5"]);
-  expect(html.match(/<details\b[^>]*>/g)).toEqual(Array(2).fill('<details name="rss-posts">'));
-  expect(html).toMatch(/文章7.*随笔.*2026-12-07.*摘要7/s);
-  expect(html).toMatch(/<a\b[^>]*href="\/blog\/posts\/[a-f0-9]{16}\/"[^>]*>.*?无摘要.*?<\/a>/s);
+  const cards = [...html.matchAll(/<a\b[^>]*href="\/blog\/posts\/([^"]+)\/"[^>]*>(.*?)<\/a>/gs)];
+  expect(cards.map((card) => card[1])).toEqual([
+    "post-7",
+    expect.stringMatching(/^[a-f0-9]{16}$/),
+    "post-5",
+  ]);
+  expect(cards[0][2]).toMatch(/文章7.*摘要7.*随笔.*2026-12-07/s);
+  expect(cards[1][2]).toMatch(/无摘要.*2026-12-06/s);
+  expect(cards[1][2]).not.toContain("<p");
+  expect(html).not.toContain("<details");
 });
 
-test("没有公开文章时订阅区只链接到完整 XML 地址，页脚指向订阅页", async () => {
+test("没有公开文章时仍显示订阅指南，订阅区只链接到完整 XML 地址", async () => {
   vi.mocked(getCollection).mockResolvedValue([]);
   const html = await renderPage();
   const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? "";
   const links = Array.from(main.matchAll(/<a\b[^>]*href="([^"]+)"/g), (match) => match[1]);
 
-  expect(html).toContain("暂无公开文章");
+  expect(main).toMatch(/订阅地址.*如何订阅.*Feedly.*NetNewsWire.*最近更新.*暂无公开文章/s);
   expect(html).toContain('href="/blog/rss/"');
   expect(links).toEqual(["https://example.com/blog/rss.xml"]);
   expect(main).toMatch(/<code\b[^>]*>\s*https:\/\/example\.com\/blog\/rss\.xml\s*<\/code>/);

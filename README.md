@@ -66,11 +66,10 @@ cover: ./cover.webp
 
 页脚的 RSS 入口指向 `/rss/`。阅读器自动发现、复制链接和查看原始 XML 都指向 `/rss.xml`。
 
-| 参考项目                                                | 借鉴内容                           |
-| ------------------------------------------------------- | ---------------------------------- |
-| [Shirone](https://github.com/LyraVoid/Shirone)          | 订阅地址、复制按钮、订阅页卡片布局 |
-| [RSS.Beauty](https://github.com/miantiao-me/RSS.Beauty) | 文章摘要折叠与展开                 |
-| [Mizuki](https://github.com/LyraVoid/Mizuki)            | Astro 静态生成、最近 6 篇文章预览  |
+| 参考项目                                       | 借鉴内容                                                                     |
+| ---------------------------------------------- | ---------------------------------------------------------------------------- |
+| [Shirone](https://github.com/LyraVoid/Shirone) | [RSS 订阅页](https://shirone.mysqil.com/rss/) 的订阅地址、复制按钮和文章卡片 |
+| [Mizuki](https://github.com/LyraVoid/Mizuki)   | Astro 静态生成、最近 6 篇文章预览                                            |
 
 ### 页面与交互
 
@@ -80,15 +79,20 @@ RSS 订阅
 
 https://yuhiri.me/rss.xml  [复制链接]  [查看 XML ↗]
 
+如何订阅
+跨平台与网页端                      桌面与移动端
+Feedly、Inoreader 等                NetNewsWire、Reeder 等
+
 最近更新
-▸ 2026-12-10  Markdown Example
-▾ 2026-12-09  Hello Astro World
-              文章摘要……
-              阅读原文 ↗
+Markdown Example                      技术  2026-12-10
+Markdown 语法和预览
+
+Hello Astro World                     随笔  2026-12-09
+这是一篇博客样板文章。
 ```
 
 - 复制成功后，按钮短暂显示「已复制」。复制失败时提示手动复制，地址始终可选中。
-- 用 `<details>` 和 `<summary>` 展开摘要。没有摘要时，标题直接链接到原文。
+- 每张卡片是一个指向原文的链接。左侧显示标题和单行摘要，右侧显示分类和发布日期。摘要或分类为空时省略对应内容。
 
 ### 静态生成
 

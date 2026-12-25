@@ -60,6 +60,29 @@ const { feedUrl, posts } = Astro.props;
 		</div>
 	</section>
 
+	<section class="grid gap-3/4">
+		<h2 class="flex-row items-center gap-1/2 m-0">
+			<Icon name="mdi:help-circle-outline" aria-hidden="true" />
+			如何订阅
+		</h2>
+		<ul class="rss-readers flex-row flex-wrap gap-3/4">
+			<li class="grid content-start gap-1/2 p-1">
+				<h3 class="flex-row items-center gap-1/2 m-0">
+					<Icon name="mdi:web" aria-hidden="true" />
+					跨平台与网页端
+				</h3>
+				<p class="m-0">Follow、Feedly、Inoreader、FreshRSS、Miniflux</p>
+			</li>
+			<li class="grid content-start gap-1/2 p-1">
+				<h3 class="flex-row items-center gap-1/2 m-0">
+					<Icon name="mdi:monitor-cellphone" aria-hidden="true" />
+					桌面与移动端
+				</h3>
+				<p class="m-0">NetNewsWire、Reeder、Read You、Fluent Reader</p>
+			</li>
+		</ul>
+	</section>
+
 	<section class="grid gap-1">
 		<h2 class="flex-row items-center gap-1/2 m-0">
 			<Icon name="mdi:text-box-outline" aria-hidden="true" />
@@ -73,43 +96,32 @@ const { feedUrl, posts } = Astro.props;
 					const { title, date, category, description } = entry.data;
 					const dateLabel = date.toISOString().slice(0, 10);
 					const excerpt = description?.trim();
-					const href = getPostUrl(params.post);
-					const Row = excerpt ? "details" : "a";
-					const Heading = excerpt ? "summary" : "span";
 
 					return (
-						<li class="min-w-0 transition">
-							<Row name={excerpt ? "rss-posts" : undefined} href={excerpt ? undefined : href}>
-								<Heading class="rss-row flex-row flex-wrap items-center gap-1/2 cursor-pointer transition">
-									<span class="rss-title min-w-0 overflow-hidden whitespace-nowrap text-ellipsis wrap-anywhere">
+						<li class="min-w-0">
+							<a
+								class="rss-row flex-row flex-wrap items-center gap-1 p-1 color-inherit transition"
+								href={getPostUrl(params.post)}
+							>
+								<div class="rss-text grid grid-cols-1 gap-1/4 min-w-0">
+									<h3 class="m-0 overflow-hidden whitespace-nowrap text-ellipsis transition">
 										{title.trim() || entry.id}
-									</span>
-									<span class="flex-row items-center gap-1/2 min-w-0 ml-auto">
-										{category?.trim() && (
-											<span class="rss-category overflow-hidden whitespace-nowrap text-ellipsis">
-												{category.trim()}
-											</span>
-										)}
-										<time class="shrink-0" datetime={dateLabel}>
-											{dateLabel}
-										</time>
-										<Icon
-											name={excerpt ? "mdi:chevron-right" : "mdi:arrow-top-right"}
-											class="shrink-0"
-											aria-hidden="true"
-										/>
-									</span>
-								</Heading>
-								{excerpt && (
-									<div class="rss-excerpt grid gap-1/2 wrap-anywhere">
-										<p class="m-0">{excerpt}</p>
-										<a class="flex-row items-center gap-1/4 justify-self-start" href={href}>
-											阅读原文
-											<Icon name="mdi:arrow-top-right" aria-hidden="true" />
-										</a>
-									</div>
-								)}
-							</Row>
+									</h3>
+									{excerpt && (
+										<p class="m-0 overflow-hidden whitespace-nowrap text-ellipsis">{excerpt}</p>
+									)}
+								</div>
+								<div class="flex-row items-center gap-3/4 min-w-0">
+									{category?.trim() && (
+										<span class="rss-category overflow-hidden whitespace-nowrap text-ellipsis">
+											{category.trim()}
+										</span>
+									)}
+									<time class="shrink-0" datetime={dateLabel}>
+										{dateLabel}
+									</time>
+								</div>
+							</a>
 						</li>
 					);
 				})}
@@ -196,31 +208,31 @@ const { feedUrl, posts } = Astro.props;
 
 	.rss-guide h2 {
 		font-size: 1.125rem;
+		line-height: 1.75rem;
 	}
 
-	.rss-guide h2 svg {
+	.rss-guide :is(h2, h3) svg {
 		font-size: 1.25rem;
 		color: var(--theme-color);
 	}
 
 	.rss-guide p,
+	.rss-guide .rss-readers h3,
 	.rss-guide .rss-address {
 		font-size: 0.875rem;
-	}
-
-	.rss-guide a {
-		color: var(--theme-color);
+		line-height: 1.25rem;
 	}
 
 	.rss-guide .rss-intro p {
 		font-size: 1rem;
+		line-height: 1.5;
 	}
 
 	.rss-guide :is(p, time) {
 		color: var(--rss-muted);
 	}
 
-	.rss-guide :is(a, button, summary):focus-visible {
+	.rss-guide :is(a, button):focus-visible {
 		outline: 2px solid var(--theme-color);
 		outline-offset: 2px;
 	}
@@ -247,12 +259,12 @@ const { feedUrl, posts } = Astro.props;
 	.rss-guide code {
 		flex: 1 1 14rem;
 		padding: 0.75rem 1rem;
-		font: 0.875rem/1.5 var(--code-font);
+		font: 0.875rem/1.25rem var(--code-font);
 		user-select: all;
 	}
 
 	.rss-guide .rss-actions > * {
-		padding: 0.625rem 0.875rem;
+		padding: 0.625rem 1rem;
 		font-family: var(--bold-font);
 	}
 
@@ -283,70 +295,58 @@ const { feedUrl, posts } = Astro.props;
 		background: var(--rss-accent-fill);
 	}
 
-	.rss-guide .rss-posts li {
+	.rss-guide .rss-readers li,
+	.rss-guide .rss-row {
 		border: var(--rss-border);
 		border-radius: var(--rss-radius);
 		background: var(--rss-surface);
 	}
 
-	.rss-guide :is(time, .rss-category) {
+	.rss-guide .rss-readers li {
+		flex: 1 1 14rem;
+	}
+
+	.rss-guide .rss-readers p {
 		font-size: 0.75rem;
 		line-height: 1.625;
-	}
-
-	.rss-guide .rss-excerpt a:hover {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.rss-guide .rss-posts li:is(:hover, :focus-within, :has(details[open])) {
-		background: var(--rss-fill);
+		text-wrap: balance;
 	}
 
 	.rss-guide .rss-row {
-		padding: 0.9375rem 1rem;
-		color: var(--rss-ink);
-		border-radius: var(--rss-radius);
+		row-gap: 0.5rem;
 	}
 
-	.rss-guide summary::-webkit-details-marker {
-		display: none;
+	.rss-guide .rss-row:is(:hover, :focus-visible) {
+		background: var(--rss-fill);
 	}
 
-	.rss-guide .rss-row:is(:hover, :focus-visible),
-	.rss-guide details[open] summary {
+	.rss-guide .rss-row:is(:hover, :focus-visible) h3 {
 		color: var(--theme-color);
+	}
+
+	.rss-guide .rss-text {
+		flex: 1 1 14rem;
+	}
+
+	.rss-guide .rss-row h3 {
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	.rss-guide .rss-row :is(p, time, .rss-category) {
+		font-size: 0.75rem;
+		line-height: 1rem;
 	}
 
 	.rss-guide time {
 		font-variant-numeric: tabular-nums;
 	}
 
-	.rss-guide .rss-title {
-		flex: 1 1 4.5rem;
-		font-family: var(--bold-font);
-	}
-
 	.rss-guide .rss-category {
-		max-width: 5rem;
+		max-width: 8rem;
 		padding: 0.125rem 0.5rem;
 		border-radius: 1rem;
 		background: var(--rss-accent-fill);
-		color: var(--rss-ink);
-	}
-
-	.rss-guide details[open] summary svg {
-		rotate: 90deg;
-	}
-
-	.rss-guide details[open] .rss-title {
-		flex-basis: auto;
-		white-space: normal;
-	}
-
-	.rss-guide .rss-excerpt {
-		padding: 0 1rem 1rem;
-		font-size: 0.875rem;
-		line-height: 1.75;
+		font-family: var(--bold-font);
 	}
 </style>
