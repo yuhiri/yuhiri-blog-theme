@@ -19,8 +19,8 @@ const { url, title, date, category, description, tags, cover } = Astro.props;
 const dateLabel = date.toISOString().slice(0, 10);
 ---
 
-<section class="post-card grid">
-	<div class="post-content grid content-start gap-1/2">
+<section class="post-card grid grid-cols-1">
+	<div class="post-content grid grid-cols-1 content-start gap-1/2 wrap-anywhere">
 		<h2 class="post-title m-0">
 			<a class="flex-row items-center color-inherit transition" href={url}>
 				<span class="min-w-0 overflow-hidden">{title}</span>
@@ -73,7 +73,6 @@ const dateLabel = date.toISOString().slice(0, 10);
 	.post-card {
 		--post-card-accent: var(--theme-color);
 		height: 13.25rem;
-		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: minmax(0, 1fr);
 		background: #fff;
 		border: 1px solid #e7e7eb;
@@ -85,11 +84,9 @@ const dateLabel = date.toISOString().slice(0, 10);
 	}
 
 	.post-card .post-content {
-		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto auto;
 		grid-auto-rows: minmax(0, 1fr);
 		padding: 1rem 1.25rem;
-		overflow-wrap: anywhere;
 	}
 
 	.post-card .post-title span,
