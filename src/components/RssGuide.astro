@@ -1,15 +1,16 @@
 ---
 import { Icon } from "astro-icon/components";
+import SegmentedControl from "./ui/SegmentedControl.astro";
 import type { PostPath } from "@utils/collector";
-import { getPostUrl } from "@utils/url";
+import { type getFeedLinks, getPostUrl } from "@utils/url";
 import config from "YuhiriConfig";
 
 interface Props {
-	feedUrl: string;
+	feeds: ReturnType<typeof getFeedLinks>;
 	posts: PostPath[];
 }
 
-const { feedUrl, posts } = Astro.props;
+const { feeds, posts } = Astro.props;
 ---
 
 <div class="rss-guide grid grid-cols-1 gap-1">
@@ -18,46 +19,58 @@ const { feedUrl, posts } = Astro.props;
 			<Icon name="mdi:rss" size="1.875rem" aria-hidden="true" />
 		</span>
 		<div class="grid gap-1/4">
-			<h1 class="flex-row items-center gap-1/2 m-0">RSS 订阅</h1>
-			<p class="m-0">通过 RSS 阅读器获取 {config.title} 的最新文章。</p>
+			<h1 class="flex-row items-center gap-1/2 m-0">RSS 与 Atom 订阅</h1>
+			<p class="m-0">通过阅读器获取 {config.title} 的最新文章。</p>
 		</div>
 	</section>
 
-	<section class="grid gap-1">
+	<section class="rss-subscribe grid gap-1">
 		<div class="grid gap-1/2">
-			<h2 class="flex-row items-center gap-1/2 m-0">
-				<Icon name="mdi:link-variant" aria-hidden="true" />
-				订阅地址
-			</h2>
-			<p class="m-0">复制下方地址，在阅读器中选择「添加订阅」，粘贴地址并确认。</p>
-		</div>
-		<div class="rss-address flex-row flex-wrap items-center gap-3/4">
-			<code id="rss-url" class="min-w-0 wrap-anywhere">
-				{feedUrl}
-			</code>
-			<div class="rss-actions flex-row flex-wrap gap-1/2">
-				<button
-					id="rss-copy"
-					type="button"
-					class="rss-copy flex-row items-center justify-center gap-1/2 cursor-pointer transition"
-					disabled
-				>
-					<Icon name="mdi:content-copy" aria-hidden="true" />
-					<Icon name="mdi:check" aria-hidden="true" />
-					<Icon name="mdi:alert-circle-outline" aria-hidden="true" />
-					<span aria-live="polite">复制链接</span>
-				</button>
-				<a
-					class="rss-xml flex-row items-center justify-center gap-1/2 transition"
-					href={feedUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Icon name="mdi:open-in-new" aria-hidden="true" />
-					查看 XML
-				</a>
+			<div class="flex-row flex-wrap items-center gap-1/2">
+				<h2 class="flex-row items-center gap-1/2 m-0">
+					<Icon name="mdi:link-variant" aria-hidden="true" />
+					订阅地址
+				</h2>
+				<div class="ml-auto">
+					<SegmentedControl
+						name="feed-format"
+						label="订阅格式"
+						options={feeds.map(({ format, label }) => ({ value: format, label }))}
+						defaultValue="rss"
+					/>
+				</div>
 			</div>
+			<p class="m-0">选择一种格式，复制下方地址，在阅读器中选择「添加订阅」并粘贴。</p>
 		</div>
+		{feeds.map(({ format, href }) => (
+			<div class="rss-address flex-row flex-wrap items-center gap-3/4" data-format={format}>
+				<code id={`${format}-url`} class="min-w-0 wrap-anywhere">
+					{href}
+				</code>
+				<div class="rss-actions flex-row flex-wrap gap-1/2">
+					<button
+						id={`${format}-copy`}
+						type="button"
+						class="rss-copy flex-row items-center justify-center gap-1/2 cursor-pointer transition"
+						disabled
+					>
+						<Icon name="mdi:content-copy" aria-hidden="true" />
+						<Icon name="mdi:check" aria-hidden="true" />
+						<Icon name="mdi:alert-circle-outline" aria-hidden="true" />
+						<span aria-live="polite">复制链接</span>
+					</button>
+					<a
+						class="rss-xml flex-row items-center justify-center gap-1/2 transition"
+						href={href}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Icon name="mdi:open-in-new" aria-hidden="true" />
+						查看 XML
+					</a>
+				</div>
+			</div>
+		))}
 	</section>
 
 	<section class="grid gap-3/4">
@@ -131,10 +144,10 @@ const { feedUrl, posts } = Astro.props;
 </div>
 
 <script>
-	function setupRssCopy() {
-		const button = document.getElementById("rss-copy");
+	function setupFeedCopy(format: string) {
+		const button = document.getElementById(`${format}-copy`);
 		const label = button?.querySelector("span");
-		const feedUrl = document.getElementById("rss-url")?.textContent.trim();
+		const feedUrl = document.getElementById(`${format}-url`)?.textContent.trim();
 		if (!(button instanceof HTMLButtonElement) || !label || !feedUrl) return;
 
 		let resetTimer: number | undefined;
@@ -162,8 +175,13 @@ const { feedUrl, posts } = Astro.props;
 		};
 	}
 
-	setupRssCopy();
-	document.addEventListener("astro:after-swap", setupRssCopy);
+	function setupFeeds() {
+		setupFeedCopy("rss");
+		setupFeedCopy("atom");
+	}
+
+	setupFeeds();
+	document.addEventListener("astro:after-swap", setupFeeds);
 </script>
 
 <style is:global>
@@ -247,6 +265,11 @@ const { feedUrl, posts } = Astro.props;
 	.rss-guide .rss-mark {
 		width: 3.5rem;
 		height: 3.5rem;
+	}
+
+	.rss-guide .rss-subscribe:has([value="rss"]:checked) [data-format="atom"],
+	.rss-guide .rss-subscribe:has([value="atom"]:checked) [data-format="rss"] {
+		display: none;
 	}
 
 	.rss-guide :is(code, .rss-xml) {

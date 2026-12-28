@@ -14,6 +14,17 @@ export function getRssUrl(): string {
   return url("rss.xml");
 }
 
+export function getAtomUrl(): string {
+  return url("atom.xml");
+}
+
+export function getFeedLinks(base: URL) {
+  return [
+    { format: "rss", label: "RSS 2.0", href: new URL(getRssUrl(), base).href },
+    { format: "atom", label: "Atom 1.0", href: new URL(getAtomUrl(), base).href },
+  ] as const;
+}
+
 /** 统一指向索引，文章增多后仍能发现所有分片。 */
 export function getSitemapUrl(): string {
   return url("sitemap-index.xml");

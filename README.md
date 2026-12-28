@@ -62,9 +62,9 @@ cover: ./cover.webp
 
 ---
 
-## RSS 订阅页（设计草稿）
+## RSS 与 Atom 订阅
 
-页脚的 RSS 入口指向 `/rss/`。阅读器自动发现、复制链接和查看原始 XML 都指向 `/rss.xml`。
+页脚的 RSS 入口指向 `/rss/`。订阅页默认选中 RSS 2.0（`/rss.xml`），也可以切换到 Atom 1.0（`/atom.xml`）。阅读器可从页面的 `<head>` 发现两种格式。
 
 | 参考项目                                       | 借鉴内容                                                                     |
 | ---------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -74,9 +74,10 @@ cover: ./cover.webp
 ### 页面与交互
 
 ```text
-RSS 订阅
+RSS 与 Atom 订阅
 把下面的地址粘贴到阅读器，就能收到 Yuhiri 的文章更新。
 
+订阅地址                    [RSS 2.0] [Atom 1.0]
 https://yuhiri.me/rss.xml  [复制链接]  [查看 XML ↗]
 
 如何订阅
@@ -91,14 +92,14 @@ Hello Astro World                     随笔  2026-12-09
 这是一篇博客样板文章。
 ```
 
-- 复制成功后，按钮短暂显示「已复制」。复制失败时提示手动复制，地址始终可选中。
+- 切换格式后，地址、复制按钮和「查看 XML」指向同一个订阅源。复制成功后，按钮短暂显示「已复制」。复制失败时提示手动复制。
 - 每张卡片是一个指向原文的链接。左侧显示标题和单行摘要，右侧显示分类和发布日期。摘要或分类为空时省略对应内容。
 
 ### 静态生成
 
-构建时由 `src/pages/rss.astro` 生成预览，保留现有的 `src/pages/rss.xml.ts`。
+构建时由 `src/pages/rss.astro` 生成预览，`src/pages/rss.xml.ts` 和 `src/pages/atom.xml.ts` 分别生成两份 XML。
 
-- 页面和订阅源都用 `getAllPosts()` 读取非草稿文章，按发布日期倒序排列。
-- 在 `yuhiri.config.ts` 中设置 `rss.previewLimit`，控制 `/rss/` 的「最近更新」最多显示几篇文章。请填正整数，默认显示 6 篇。`/rss.xml` 仍收录全部公开文章。
-- 用 `new URL(getRssUrl(), Astro.site ?? Astro.url).href` 生成完整订阅地址，用 `getPostUrl(params.post)` 生成原文链接。
-- 只有复制按钮需要 JavaScript。浏览器无需请求或解析 XML。
+- 页面和订阅源共用 `src/utils/feed.ts`，只收录公开文章，按 `date` 倒序排列。
+- 在 `yuhiri.config.ts` 中设置 `rss.previewLimit`，控制「最近更新」的预览篇数。请填正整数，默认显示 6 篇。两份 XML 始终收录全部公开文章。
+- Atom 每篇文章的 `published` 和 `updated` 都取自该文章的 `date`。订阅源的 `updated` 取最新公开文章的发布时间，只有没有公开文章时才使用构建时间。
+- 只有复制按钮需要 JavaScript。切换格式和查看 XML 不依赖脚本。

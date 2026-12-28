@@ -1,0 +1,48 @@
+---
+interface Props {
+	name: string;
+	label: string;
+	options: readonly { value: string; label: string }[];
+	defaultValue?: string;
+}
+
+const { name, label, options, defaultValue = options[0]?.value } = Astro.props;
+---
+
+<div class="segmented-control flex-row gap-1/4 p-1/4 w-max" role="radiogroup" aria-label={label}>
+	{options.map((option) => (
+		<label class="relative transition">
+			<input
+				class="absolute inset-0 w-full h-full opacity-0 cursor-pointer m-0"
+				type="radio"
+				name={name}
+				value={option.value}
+				checked={option.value === defaultValue}
+			/>
+			{option.label}
+		</label>
+	))}
+</div>
+
+<style is:global>
+	.segmented-control {
+		border-radius: calc(var(--card-radius) * 1.5);
+		background: color-mix(in srgb, var(--theme-color) 11%, white);
+		font: 0.875rem/1.25rem var(--bold-font);
+	}
+
+	.segmented-control label {
+		padding: 0.25rem 0.625rem;
+		border-radius: var(--card-radius);
+	}
+
+	.segmented-control label:has(:checked) {
+		background: var(--theme-color);
+		color: #fff;
+	}
+
+	.segmented-control label:has(:focus-visible) {
+		outline: 2px solid var(--theme-color);
+		outline-offset: 2px;
+	}
+</style>

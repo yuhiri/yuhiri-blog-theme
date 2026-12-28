@@ -226,6 +226,10 @@ main {
   --bg-opacity: 50%;
 }
 
+.opacity-0 {
+  opacity: 0;
+}
+
 .cursor-pointer {
   cursor: pointer;
 }

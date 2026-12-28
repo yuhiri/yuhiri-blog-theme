@@ -48,7 +48,7 @@ test("订阅页按配置预览最新公开文章，整张卡片直接链接到�
   expect(html).not.toContain("<details");
 });
 
-test("没有公开文章时仍显示订阅指南，订阅区只链接到完整 XML 地址", async () => {
+test("没有公开文章时仍可发现和选择两种订阅源，默认使用 RSS", async () => {
   vi.mocked(getCollection).mockResolvedValue([]);
   const html = await renderPage();
   const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? "";
@@ -56,6 +56,16 @@ test("没有公开文章时仍显示订阅指南，订阅区只链接到完整 X
 
   expect(main).toMatch(/订阅地址.*如何订阅.*Feedly.*NetNewsWire.*最近更新.*暂无公开文章/s);
   expect(html).toContain('href="/blog/rss/"');
-  expect(links).toEqual(["https://example.com/blog/rss.xml"]);
-  expect(main).toMatch(/<code\b[^>]*>\s*https:\/\/example\.com\/blog\/rss\.xml\s*<\/code>/);
+  expect(links).toEqual(["https://example.com/blog/rss.xml", "https://example.com/blog/atom.xml"]);
+  expect(main).toMatch(/<input\b[^>]*\bchecked[^>]*>\s*RSS 2\.0/);
+  expect(main).toContain("Atom 1.0");
+  const addresses = Array.from(main.matchAll(/<code\b[^>]*>(.*?)<\/code>/gs), (match) =>
+    match[1].trim(),
+  );
+  expect(addresses).toEqual(links);
+  const alternates = html.match(/<link\b[^>]*rel="alternate"[^>]*>/g) ?? [];
+  for (const [index, format] of ["rss", "atom"].entries()) {
+    expect(alternates[index]).toContain(`type="application/${format}+xml"`);
+    expect(alternates[index]).toContain(`href="${links[index]}"`);
+  }
 });
