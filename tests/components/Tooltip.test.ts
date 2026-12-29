@@ -1,6 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { expect, test } from "vitest";
-import Tooltip from "@components/Tooltip.astro";
+import Tooltip from "@components/ui/Tooltip.astro";
 
 test("气泡在同一页依次编号，新页面从 1 开始，触发器指向对应的提示", async () => {
   const container = await AstroContainer.create();
