@@ -264,6 +264,12 @@ importers:
       oxlint:
         specifier: ^1.99.0
         version: 1.99.0
+      parse5:
+        specifier: 8.1.1
+        version: 8.1.1
+      postcss:
+        specifier: 8.5.35
+        version: 8.5.35
       terser:
         specifier: ^5.51.4
         version: 5.51.4

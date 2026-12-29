@@ -14,6 +14,7 @@ import playformCompress from "@playform/compress";
 import browserslistToEsbuild from "browserslist-to-esbuild";
 
 import favicon from "./src/integrations/favicon/index.ts";
+import fontShaker from "./src/integrations/font-shaker/index.ts";
 import config from "YuhiriConfig";
 
 const cssTarget = browserslistToEsbuild().filter((target) => !target.startsWith("node"));
@@ -91,6 +92,7 @@ export default defineConfig({
         },
       },
     }),
+    fontShaker(),
   ],
   vite: {
     build: {
