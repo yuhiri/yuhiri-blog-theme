@@ -104,7 +104,7 @@ const { feeds, posts } = Astro.props;
 		{posts.length === 0 ? (
 			<p class="m-0">暂无公开文章</p>
 		) : (
-			<ul class="rss-posts grid gap-3/4">
+			<ul class="grid gap-3/4">
 				{posts.map(({ params, props: { entry } }) => {
 					const { title, date, category, description } = entry.data;
 					const dateLabel = date.toISOString().slice(0, 10);
@@ -117,19 +117,11 @@ const { feeds, posts } = Astro.props;
 								href={getPostUrl(params.post)}
 							>
 								<div class="rss-text grid grid-cols-1 gap-1/4 min-w-0">
-									<h3 class="m-0 overflow-hidden whitespace-nowrap text-ellipsis transition">
-										{title.trim() || entry.id}
-									</h3>
-									{excerpt && (
-										<p class="m-0 overflow-hidden whitespace-nowrap text-ellipsis">{excerpt}</p>
-									)}
+									<h3 class="m-0 truncate transition">{title.trim() || entry.id}</h3>
+									{excerpt && <p class="m-0 truncate">{excerpt}</p>}
 								</div>
 								<div class="flex-row items-center gap-3/4 min-w-0">
-									{category?.trim() && (
-										<span class="rss-category overflow-hidden whitespace-nowrap text-ellipsis">
-											{category.trim()}
-										</span>
-									)}
+									{category?.trim() && <span class="rss-category truncate">{category.trim()}</span>}
 									<time class="shrink-0" datetime={dateLabel}>
 										{dateLabel}
 									</time>
@@ -279,8 +271,11 @@ const { feeds, posts } = Astro.props;
 		color: var(--rss-ink);
 	}
 
-	.rss-guide code {
+	.rss-guide :is(code, .rss-readers li, .rss-text) {
 		flex: 1 1 14rem;
+	}
+
+	.rss-guide code {
 		padding: 0.75rem 1rem;
 		font: 0.875rem/1.25rem var(--code-font);
 		user-select: all;
@@ -325,10 +320,6 @@ const { feeds, posts } = Astro.props;
 		background: var(--rss-surface);
 	}
 
-	.rss-guide .rss-readers li {
-		flex: 1 1 14rem;
-	}
-
 	.rss-guide .rss-readers p {
 		font-size: 0.75rem;
 		line-height: 1.625;
@@ -345,10 +336,6 @@ const { feeds, posts } = Astro.props;
 
 	.rss-guide .rss-row:is(:hover, :focus-visible) h3 {
 		color: var(--theme-color);
-	}
-
-	.rss-guide .rss-text {
-		flex: 1 1 14rem;
 	}
 
 	.rss-guide .rss-row h3 {

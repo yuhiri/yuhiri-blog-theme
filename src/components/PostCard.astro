@@ -22,7 +22,7 @@ const dateLabel = date.toISOString().slice(0, 10);
 <section class="post-card grid grid-cols-1">
 	<div class="post-content grid grid-cols-1 content-start gap-1/2 wrap-anywhere">
 		<h2 class="post-title m-0">
-			<a class="flex-row items-center color-inherit transition" href={url}>
+			<a class="flex-row items-center w-fit max-w-full color-inherit transition" href={url}>
 				<span class="min-w-0 overflow-hidden">{title}</span>
 				<Icon name="mdi:chevron-right" class="shrink-0" size="1.15em" aria-hidden="true" />
 			</a>
@@ -46,7 +46,7 @@ const dateLabel = date.toISOString().slice(0, 10);
 			{tags && tags.length > 0 && (
 				<div class="flex-row items-center gap-1/2">
 					<Icon name="mdi:tag-outline" class="shrink-0 p-1/4" size="1.625rem" aria-hidden="true" />
-					<Tags tags={tags} limit={4} class="post-tags" />
+					<Tags tags={tags} limit={4} />
 				</div>
 			)}
 		</div>
@@ -57,7 +57,7 @@ const dateLabel = date.toISOString().slice(0, 10);
 		)}
 	</div>
 	{cover && (
-		<a class="post-cover relative block overflow-hidden" href={url} aria-label={title}>
+		<a class="post-cover relative overflow-hidden" href={url} aria-label={title}>
 			<Cover cover={cover} />
 			<span
 				class="post-cover-overlay absolute inset-0 grid place-items-center bg-opacity-50 pointer-events-none"
@@ -104,11 +104,6 @@ const dateLabel = date.toISOString().slice(0, 10);
 		-webkit-line-clamp: 2;
 	}
 
-	.post-card .post-title a {
-		width: fit-content;
-		max-width: 100%;
-	}
-
 	.post-card .post-content [data-icon] {
 		color: var(--post-card-accent);
 	}
@@ -131,7 +126,7 @@ const dateLabel = date.toISOString().slice(0, 10);
 		color: var(--post-card-accent);
 	}
 
-	.post-card .post-tags {
+	.post-card .tags {
 		column-gap: 0;
 
 		& > li + li::before {
