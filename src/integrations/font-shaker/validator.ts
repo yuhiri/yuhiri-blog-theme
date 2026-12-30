@@ -8,20 +8,37 @@ import type { FontSubset } from "./shaker.ts";
 // 渲染插件会在 code 和 math 标签外生成额外节点，整个容器都不按文楷校验。
 const ignoredClasses = new Set(["katex", "katex-display", "katex-error", "expressive-code"]);
 
-type PageFont = Pick<FontSubset, "family" | "original" | "retained"> & { filename: string };
+type PageFont = Pick<FontSubset, "family" | "original" | "retained"> & {
+  files: { filename: string; range: string }[];
+};
+type FontSource = { family: string; filename: string; range: string };
 
-/** 每个文楷字体族只有一份子集。检查实际 src，避免只声明了字体族却引用了错误的字重。 */
+/** Lightning CSS 可将 U+4E00-4EFF 压缩成 U+4E??，比较前还原为闭区间。 */
+function normalizeRange(value: string) {
+  return value
+    .toUpperCase()
+    .replace(/\s/g, "")
+    .replace(
+      /U\+([\dA-F]*\?+)/g,
+      (_, pattern: string) => `U+${pattern.replaceAll("?", "0")}-${pattern.replaceAll("?", "F")}`,
+    );
+}
+
+/** 同一字体族有多个分片，保留每条声明的 URL 和字符范围。 */
 function fontSources(css: string) {
-  const sources = new Map<string, string>();
+  const sources: FontSource[] = [];
   parseCSS(css).walkAtRules("font-face", (rule) => {
     let family = "";
     let src = "";
+    let range = "";
     for (const node of rule.nodes ?? []) {
       if (node.type !== "decl") continue;
       if (node.prop === "font-family") family = node.value.replace(/^["']|["']$/g, "");
       if (node.prop === "src") src = node.value;
+      if (node.prop === "unicode-range") range = normalizeRange(node.value);
     }
-    if (family && src) sources.set(family, src);
+    const path = /url\(\s*["']?([^"')?#]+)/i.exec(src)?.[1];
+    if (family && path) sources.push({ family, filename: basename(path.trim()), range });
   });
   return sources;
 }
@@ -31,7 +48,7 @@ function inspectPage(page: string, html: string) {
   // 虚拟站点用于解析相对路径和根路径。只读同源的构建产物，不请求外部样式表。
   const base = new URL(page, "https://build.invalid/");
   const stylesheets = new Set<string>();
-  const inline: Map<string, string>[] = [];
+  const inline: FontSource[] = [];
   const characters = new Set<string>();
   let usesLayout = false;
 
@@ -52,7 +69,7 @@ function inspectPage(page: string, html: string) {
       if (node.tagName === "style") {
         for (const child of node.childNodes) {
           if ("value" in child && /@font-face/i.test(child.value)) {
-            inline.push(fontSources(child.value));
+            inline.push(...fontSources(child.value));
           }
         }
       }
@@ -76,16 +93,24 @@ export async function validatePage(
   page: string,
   html: string,
   fonts: PageFont[],
-  load: (path: string) => Promise<Map<string, string>>,
+  load: (path: string) => Promise<FontSource[]>,
 ) {
   const { stylesheets, inline, characters, usesLayout } = inspectPage(page, html);
-  const styles = [...inline, ...(await Promise.all([...stylesheets].map((path) => load(path))))];
-  const usesWenKai = styles.some((sheet) => fonts.some(({ family }) => sheet.has(family)));
+  const sheets = await Promise.all([...stylesheets].map((path) => load(path)));
+  const sources = inline.concat(...sheets);
+  const usesWenKai = sources.some((source) => fonts.some(({ family }) => source.family === family));
   if (!usesLayout && !usesWenKai) return false;
   // 不推测浏览器为每段文字选用的字重。每个参与校验的字体族都须保留原本支持的正文字符。
-  for (const { family, filename, original, retained } of fonts) {
-    if (!styles.some((sheet) => sheet.get(family)?.includes(filename))) {
-      throw new Error(`${page} 缺少文楷样式或引用错误：${family} 应使用 ${filename}`);
+  for (const { family, files, original, retained } of fonts) {
+    const faces = sources.filter((source) => source.family === family);
+    for (const { filename, range } of files) {
+      const face = faces.find((source) => source.filename === filename);
+      if (face?.range !== range) {
+        throw new Error(`${page} 文楷分片缺失或范围错误：${family} / ${filename}`);
+      }
+    }
+    if (faces.length !== files.length) {
+      throw new Error(`${page} 的 ${family} 存在多余的字体声明`);
     }
     for (const character of characters) {
       const point = character.codePointAt(0)!;
@@ -103,16 +128,21 @@ export async function validatePage(
 /** 即使 SSR 没有预渲染页面，也要核对客户端实际输出的是裁剪后的字体。 */
 export async function validateOutput(dir: string, subsets: FontSubset[]) {
   const fonts: PageFont[] = [];
+  const assets = await Array.fromAsync(glob("**/*.woff2", { cwd: dir }));
   for (const font of subsets) {
-    const name = basename(font.path, ".woff2");
-    const files = await Array.fromAsync(glob(`**/${name}*.woff2`, { cwd: dir }));
-    if (files.length !== 1 || !(await readFile(join(dir, files[0]))).equals(font.bytes)) {
-      throw new Error(`构建产物缺少正确的 ${name} 子集，请检查 global.css 的字体引用。`);
+    const files = [];
+    for (const shard of font.shards) {
+      const name = basename(shard.path, ".woff2");
+      const matches = assets.filter((file) => basename(file).startsWith(`${name}.`));
+      if (matches.length !== 1 || !(await readFile(join(dir, matches[0]))).equals(shard.bytes)) {
+        throw new Error(`构建产物缺少正确的 ${name} 分片，请检查 global.css 的字体引用。`);
+      }
+      files.push({ filename: basename(matches[0]), range: shard.range });
     }
-    fonts.push({ ...font, filename: basename(files[0]) });
+    fonts.push({ ...font, files });
   }
 
-  const cache = new Map<string, Promise<Map<string, string>>>();
+  const cache = new Map<string, Promise<FontSource[]>>();
   function load(path: string) {
     if (!cache.has(path)) cache.set(path, readFile(join(dir, path), "utf8").then(fontSources));
     return cache.get(path)!;
