@@ -2,3 +2,4 @@ minimumReleaseAgeExclude:
   - "@astrojs/ts-content-mapper@0.2.1"
   - "@mirrordown/core@0.4.0"
   - "@mirrordown/sat-mark@0.4.0"
+  - "@yuhiri/lxgw-wenkai-webfont@1.530.0"

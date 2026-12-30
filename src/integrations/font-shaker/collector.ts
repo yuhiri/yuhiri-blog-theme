@@ -49,7 +49,7 @@ export function publishedText(source: string, collection: "posts" | "pages", mdx
 
 /**
  * 从项目根目录收集站点文案和已发布内容，用 extraCharacters 补足动态文案。
- * 返回去重、升序的 Unicode 码点，供分片筛选时二分查找。
+ * 按码点去重、排序，让相同字符集在文章顺序改变后仍能复用字体缓存。
  */
 export async function collectCharacters(root: string, extraCharacters: string) {
   const points = new Set<number>();
