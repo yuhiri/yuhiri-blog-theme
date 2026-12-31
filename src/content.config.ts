@@ -38,6 +38,7 @@ const pagesCollection = defineCollection({
     title: z.string(),
     draft: z.boolean().optional(),
     description: z.string().nullish(),
+    prose: z.boolean().default(true),
     comment: z.boolean().optional().default(false),
   }),
 });

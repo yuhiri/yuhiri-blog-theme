@@ -73,15 +73,16 @@ describe("文章内容 schema", () => {
   });
 });
 
-test("页面默认关闭评论，缺少标题时拒绝内容", () => {
+test("页面默认启用正文排版、关闭评论，缺少标题时拒绝内容", () => {
   expect(contentCollections.pages.schema.parse({ title: "关于" })).toMatchObject({
     title: "关于",
+    prose: true,
     comment: false,
   });
   expect(contentCollections.pages.schema.safeParse({}).success).toBe(false);
 });
 
 test("独立页面允许模板中的描述留空", () => {
-  const page = { title: "关于", description: null, draft: true };
+  const page = { title: "关于", description: null, draft: true, prose: false };
   expect(contentCollections.pages.schema.parse(page)).toMatchObject(page);
 });

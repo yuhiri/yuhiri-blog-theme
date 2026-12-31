@@ -1,0 +1,39 @@
+@import "katex/dist/katex.min.css";
+@import "satteri-callouts/theme/vitepress";
+
+.prose {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.prose :where(a[href]) {
+  text-decoration: underline;
+}
+
+.prose :where(img) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.prose :where(blockquote:not([class]), table) {
+  margin: 1rem 0;
+}
+
+.prose :where(blockquote:not([class])) {
+  padding: 0 1rem;
+  border-inline-start: 0.2rem solid var(--theme-color);
+}
+
+.prose :where(table) {
+  border-collapse: collapse;
+}
+
+.prose :where(th, td) {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.prose code,
+.prose .expressive-code .code > span {
+  font-family: var(--code-font);
+}

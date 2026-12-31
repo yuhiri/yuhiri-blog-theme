@@ -51,7 +51,7 @@ b {
   font-family: var(--bold-font);
 }
 
-:is(ul, ol):not(article *) {
+:is(ul, ol):not(:where(.prose *)) {
   list-style: none;
   margin: 0;
   padding: 0;

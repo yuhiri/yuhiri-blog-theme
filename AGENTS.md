@@ -18,7 +18,7 @@
 
 - Load Markdown from `content/` through Astro content collections. Define the schemas in `src/content.config.ts`.
 - `pnpm new "hello world"` uses `template/post.md` to create `content/posts/YYYY/MM/DD/hello-world.md` using the local date.
-- `pnpm new page "hello world"` uses `template/page.md` to create `content/pages/hello-world.md` without date directories.
+- `pnpm new page "hello world"` uses `template/page.mdx` to create `content/pages/hello-world.mdx` without date directories. Existing `.md` pages are supported. Pages own their headings and use post typography unless `prose: false` is set.
 - Preserve the title in front matter. Collapse whitespace in the filename to hyphens and report a duplicate filename without overwriting the file.
 
 ## Collaboration

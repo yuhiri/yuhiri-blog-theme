@@ -17,6 +17,7 @@ export function getStaticPaths() {
 // entity
 type Props = PagePath["props"];
 const { entry } = Astro.props;
+const { prose } = entry.data;
 const { Content } = await render(entry);
 
 const headProps = {
@@ -25,20 +26,17 @@ const headProps = {
 } satisfies ComponentProps<typeof Head>;
 
 // style
-import "katex/dist/katex.min.css";
-import "satteri-callouts/theme/vitepress";
-import "@assets/css/article.css";
+import proseStyles from "@assets/css/prose.css?url";
 ---
 
 <html lang="zh">
-	<Head {...headProps} />
+	<Head {...headProps}>{prose && <link rel="stylesheet" href={proseStyles} />}</Head>
 	<body>
 		<Header />
 		<Main>
-			<article>
-				<h1>{entry.data.title}</h1>
+			<div class:list={{ prose }}>
 				<Content />
-			</article>
+			</div>
 		</Main>
 		<Footer />
 	</body>

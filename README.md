@@ -62,6 +62,15 @@ cover: ./cover.webp
 
 ---
 
+## 独立页面
+
+`pnpm new page "hello world"` 会用 `template/page.mdx` 生成 `content/pages/hello-world.mdx`。
+把 `draft` 改为 `false` 后，构建会生成 `/hello-world/`。页面只支持一级路径，也可以继续使用已有的 `.md` 文件。
+
+- `title` 用于浏览器标签页和分享信息。正文里的 `# hello world` 可以单独修改或删除。
+- 独立页面默认启用 `prose: true`，加载正文排版、KaTeX 和提示块样式。设置 `prose: false` 会一起关闭这三份样式，仍可在 MDX 中导入组件。文章不受此开关影响。
+- 页面无需注册。需要在导航栏显示时，再将链接加到 `yuhiri.config.ts` 的 `navigators`。
+
 ## RSS 与 Atom 订阅
 
 页脚的 RSS 入口指向 `/rss/`。订阅页默认选中 RSS 2.0（`/rss.xml`），也可以切换到 Atom 1.0（`/atom.xml`）。阅读器可从页面的 `<head>` 发现两种格式。

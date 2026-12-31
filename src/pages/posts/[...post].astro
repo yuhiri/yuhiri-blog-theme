@@ -29,9 +29,7 @@ const headProps = {
 } satisfies ComponentProps<typeof Head>;
 
 // style
-import "katex/dist/katex.min.css";
-import "satteri-callouts/theme/vitepress";
-import "@assets/css/article.css";
+import "@assets/css/prose.css";
 ---
 
 <html lang="zh">
@@ -39,7 +37,7 @@ import "@assets/css/article.css";
 	<body>
 		<Header />
 		<Main>
-			<article>
+			<article class="prose">
 				<h1>{entry.data.title}</h1>
 				<Content />
 			</article>
