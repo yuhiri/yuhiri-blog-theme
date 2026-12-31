@@ -19,7 +19,7 @@ const config = {
         { label: "标签", href: "/tags/", icon: "mdi:tag" },
       ],
     },
-    { label: "留言板", href: "/", icon: "mdi:chat" },
+    { label: "留言板", href: "/comment/", icon: "mdi:chat" },
     { label: "友链", href: "/", icon: "mdi:link" },
     { label: "关于", href: "/", icon: "mdi:account" },
   ],

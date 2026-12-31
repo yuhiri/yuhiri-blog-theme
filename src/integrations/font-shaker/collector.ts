@@ -112,7 +112,8 @@ export async function collectCharacters(
     add(templateText(await readFile(join(root, path), "utf8")));
   }
   for (const collection of ["posts", "pages"] as const) {
-    for await (const path of glob(`content/${collection}/**/*.{md,mdx}`, { cwd: root })) {
+    const pattern = collection === "pages" ? "*.{md,mdx}" : "**/*.{md,mdx}";
+    for await (const path of glob(`content/${collection}/${pattern}`, { cwd: root })) {
       const source = await readFile(join(root, path), "utf8");
       const text = publishedText(source, collection, path.endsWith(".mdx"));
       if (!text) continue;

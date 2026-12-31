@@ -1,0 +1,45 @@
+---
+// type
+import type { ComponentProps } from "astro/types";
+
+// component
+import { Head, Header, Main, Footer } from "@layouts";
+
+// function
+import config from "YuhiriConfig";
+import { render } from "astro:content";
+import { getAllPages, type PagePath } from "@utils/collector";
+
+export function getStaticPaths() {
+	return getAllPages();
+}
+
+// entity
+type Props = PagePath["props"];
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const headProps = {
+	title: entry.data.title,
+	description: entry.data.description ?? config.description,
+} satisfies ComponentProps<typeof Head>;
+
+// style
+import "katex/dist/katex.min.css";
+import "satteri-callouts/theme/vitepress";
+import "@assets/css/article.css";
+---
+
+<html lang="zh">
+	<Head {...headProps} />
+	<body>
+		<Header />
+		<Main>
+			<article>
+				<h1>{entry.data.title}</h1>
+				<Content />
+			</article>
+		</Main>
+		<Footer />
+	</body>
+</html>

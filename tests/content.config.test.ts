@@ -80,3 +80,8 @@ test("页面默认关闭评论，缺少标题时拒绝内容", () => {
   });
   expect(contentCollections.pages.schema.safeParse({}).success).toBe(false);
 });
+
+test("独立页面允许模板中的描述留空", () => {
+  const page = { title: "关于", description: null, draft: true };
+  expect(contentCollections.pages.schema.parse(page)).toMatchObject(page);
+});

@@ -87,19 +87,17 @@ export async function getAllPosts(showDraft: boolean = false): Promise<PostPath[
 }
 
 /**
- * 生成独立页面的路由数据。`params.page` 沿用集合 ID，保留子目录。
+ * 独立页面只允许一级路径，手写的 slug 也不能包含目录。
  *
  * @param showDraft 是否包含草稿，默认排除。
  * @returns 每个独立页面的路由参数和原始集合条目。
  */
 export async function getAllPages(showDraft: boolean = false): Promise<PagePath[]> {
   const pageEntries = await getCustomCollection("pages", showDraft);
-  return Promise.all(
-    pageEntries.map(async (entry) => {
-      return {
-        params: { page: entry.id },
-        props: { entry },
-      };
-    }),
-  );
+  return pageEntries
+    .filter(({ id }) => id && id !== "." && id !== ".." && !/[/\\]/u.test(id))
+    .map((entry) => ({
+      params: { page: entry.id },
+      props: { entry },
+    }));
 }

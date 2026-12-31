@@ -49,10 +49,11 @@ test("文章默认排除草稿，预览时保留草稿", async () => {
   expect((await getAllPosts(true)).map((path) => path.params.post)).toEqual(["published", "draft"]);
 });
 
-test("独立页面保留子目录和未声明草稿状态的条目", async () => {
-  const page = { id: "docs/关于", collection: "pages", data: { title: "关于" } } as const;
+test("独立页面只生成一级路径，未声明草稿状态时默认发布", async () => {
+  const page = { id: "关于", collection: "pages", data: { title: "关于" } } as const;
   vi.mocked(getCollection).mockResolvedValue([
     page,
+    { ...page, id: "docs/关于" },
     { id: "private", collection: "pages", data: { draft: true } },
   ]);
 

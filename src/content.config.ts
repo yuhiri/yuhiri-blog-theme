@@ -33,11 +33,11 @@ const postsCollection = defineCollection({
 // });
 
 const pagesCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md*", base: "./content/pages" }),
+  loader: glob({ pattern: "*.{md,mdx}", base: "./content/pages" }),
   schema: z.object({
     title: z.string(),
     draft: z.boolean().optional(),
-    description: z.string().optional(),
+    description: z.string().nullish(),
     comment: z.boolean().optional().default(false),
   }),
 });
